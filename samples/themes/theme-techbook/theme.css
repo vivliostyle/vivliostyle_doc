@@ -1,0 +1,164 @@
+@import 'themes/theme_modules/@vivliostyle/theme-base/theme.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/appendix/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/citation/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/endnote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/equation/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/figure/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/footnote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/listing/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/math/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/page/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/section/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/sidenote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/table/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/theorem/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/toc/index.css';
+
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/prism/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/prism/theme-okaidia.css';
+
+/**
+ * Theme variables
+*/
+:root {
+  --vs-theme-techbook--inline-code-color-bg: #ecf0f1;
+  --vs-theme-techbook--inline-code-color-body: #34495e;
+  --vs-theme-techbook--footnote-color-bg-on-screen: #e6f6d7;
+  --vs-theme-techbook--crossref-anchor-color-bg-on-screen: rgba(255, 0, 0, 0.3);
+  --vs-theme-techbook--crossref-anchor-color-body-on-screen: #e74c3c;
+  --vs-theme-techbook--image-resolution-for-figure-image: 300dpi;
+}
+
+:root {
+  --vs-font-family:
+    'Neue Frutiger World', 'Verdana', 'Hiragino Sans', sans-serif;
+  --vs-line-height: 1.7;
+  --vs-widows-orphans: 3;
+
+  --vs--heading-line-height: 1.2;
+  --vs--monospace-font-family:
+    Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  --vs--h1-font-size: 2.4em;
+  --vs--h2-font-size: 1.8em;
+  --vs--h3-font-size: 1.4em;
+  --vs--h4-font-size: 1.2em;
+  --vs--h5-font-size: 1em;
+  --vs--h6-font-size: 0.83em;
+  --vs--blockquote-background-color: #ecf0f1;
+  --vs--blockquote-border-radius: var(--vs-prism--block-code-border-radius);
+  --vs--blockquote-margin-inline: 0;
+  --vs--blockquote-padding-block: var(--vs-prism--block-code-padding);
+  --vs--blockquote-padding-inline: var(--vs-prism--block-code-padding);
+  --vs--blockquote-text-color: #34495e;
+  --vs--ul-padding-inline-start: 1rem;
+  --vs--table-border-width-block-start: 1px;
+  --vs--table-border-width-block-end: 1px;
+  --vs--table-border-width-inline-start: 0;
+  --vs--table-border-width-inline-end: 0;
+  --vs--table-border-width-thead-inner: 1px;
+  --vs--table-border-width-tfoot-inner: 1px;
+  --vs--table-border-width-column: 0;
+  --vs--table-border-width-row: 0.4px;
+  --vs--table-cell-padding-inline: 1rem;
+
+  --vs-footnote--area-before-margin-block: calc(var(--vs-spacing-rlh) * 0.25);
+  --vs-footnote--area-before-margin-inline: 0 70%;
+  --vs-footnote--area-margin-block: var(--vs-spacing-rlh) 0;
+
+  --vs-page--margin-top: 25mm;
+  --vs-page--margin-bottom: 25mm;
+  --vs-page--margin-left: 22mm;
+  --vs-page--margin-right: 22mm;
+  --vs-page--mbox-top-outside-content: env(doc-title);
+  --vs-page--mbox-bottom-outside-content: counter(page);
+
+  --vs-prism--inline-code-padding: 0.1em 0.3em;
+  --vs-prism--text-shadow: none;
+}
+
+@media screen {
+  :root {
+    --vs--anchor-text-color: #3498db;
+    --vs--anchor-text-decoration: none;
+  }
+}
+
+@media (hover: hover) {
+  a:hover {
+    --vs--anchor-text-decoration: underline;
+  }
+}
+
+@media print {
+  :root {
+    --vs-font-size: 75%;
+  }
+}
+
+blockquote > p:first-child {
+  margin-block-start: unset;
+}
+
+blockquote > p:last-child {
+  margin-block-end: unset;
+}
+
+/*
+ * According to the specification, image-resolution is not applied to vector images,
+ * but Vivliostyle applies it to vector images as well.
+ * We set image-resolution only for images with raster image extensions.
+ * https://docs.vivliostyle.org/#/supported-css-features#css-images-3
+ */
+figure
+  img:is(
+    [src$='.png'],
+    [src$='.jpg'],
+    [src$='.jpeg'],
+    [src$='.gif'],
+    [src$='.webp'],
+    [src$='.apng']
+  ) {
+  --vs--img-image-resolution: var(
+    --vs-theme-techbook--image-resolution-for-figure-image
+  );
+}
+
+/* format for inline code */
+:not(pre) > code {
+  --vs-prism--background: var(--vs-theme-techbook--inline-code-color-bg);
+  --vs-prism--text-color: var(--vs-theme-techbook--inline-code-color-body);
+}
+
+@media screen {
+  body {
+    max-inline-size: 50rem;
+    margin: 2rem auto 2rem;
+    padding: 0 var(--vs-spacing-inline-indent);
+  }
+
+  .footnote {
+    display: block;
+    background-color: var(--vs-theme-techbook--footnote-color-bg-on-screen);
+    border-radius: var(--vs-prism--block-code-border-radius);
+    margin-block: var(--vs--blockquote-margin-block);
+    padding: var(--vs-prism--block-code-padding);
+  }
+
+  a[data-ref] {
+    color: var(--vs-theme-techbook--crossref-anchor-color-body-on-screen);
+    background-color: var(
+      --vs-theme-techbook--crossref-anchor-color-bg-on-screen
+    );
+  }
+}
+
+/* Left pages show the publication title instead of the document title */
+@page :left {
+  --vs-page--mbox-top-outside-content: env(pub-title);
+}
+
+#toc,
+nav[role='doc-toc'] {
+  break-before: page;
+  font-size: 120%;
+}

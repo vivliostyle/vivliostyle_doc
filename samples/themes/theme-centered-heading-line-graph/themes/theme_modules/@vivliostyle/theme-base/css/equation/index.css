@@ -1,0 +1,40 @@
+.equation {
+  margin-block: var(--vs-equation--margin-block);
+}
+
+.equation > :is(math, p) {
+  text-align: var(--vs-equation--item-text-align);
+}
+
+a[data-ref='eq']::before {
+  content: var(--vs-equation--call-content);
+  display: var(--vs-equation--call-display);
+}
+
+.equation::after {
+  content: var(--vs-equation--marker-content);
+  display: var(--vs-equation--marker-display);
+  font-family: var(--vs-equation--marker-font-family);
+  font-size: var(--vs-equation--marker-font-size);
+  margin-inline: var(--vs-equation--marker-margin-inline);
+}
+
+/* Grid cannot split across pages, so the side number is laid out with flex. */
+.equation {
+  align-items: center;
+  break-inside: avoid;
+  counter-increment: vs-counter-eq;
+  display: flex;
+}
+
+.equation > :is(math, p) {
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
+  text-indent: 0;
+}
+
+.equation::after {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}

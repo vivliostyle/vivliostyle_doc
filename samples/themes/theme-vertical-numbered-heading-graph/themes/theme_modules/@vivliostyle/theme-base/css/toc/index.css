@@ -1,0 +1,41 @@
+/**
+ *  `[id='toc']` instead of `#toc` keeps the specificity at the level of
+ *  `[role='doc-toc']`, so that a theme can override these rules without an ID.
+ */
+[id='toc'],
+[role='doc-toc'] {
+  --vs--ol-padding-inline-start: var(--vs-toc--ol-indent-size);
+}
+
+:is([id='toc'], [role='doc-toc']) ol {
+  counter-reset: vs-counter-toc;
+  list-style: none;
+}
+
+:is([id='toc'], [role='doc-toc']) li {
+  counter-increment: vs-counter-toc;
+  break-inside: avoid;
+  position: relative;
+}
+
+:is([id='toc'], [role='doc-toc']) li::before {
+  position: absolute;
+  /* Up to 6 indentations can be displayed (h1-h6) */
+  inline-size: calc(var(--vs-toc--ol-indent-size) * 6);
+  inset-inline-start: calc(var(--vs-toc--ol-indent-size) * -6);
+  content: var(--vs-toc--marker-content);
+  display: var(--vs-toc--marker-display);
+  text-align: var(--vs-toc--marker-text-align);
+  padding-inline-end: var(--vs-toc--marker-padding-inline-end);
+}
+
+:is([id='toc'], [role='doc-toc']) li > a {
+  align-items: var(--vs-toc--anchor-align-items);
+  text-decoration: var(--vs-toc--anchor-text-decoration);
+}
+
+:is([id='toc'], [role='doc-toc']) li > a::after {
+  content: var(--vs-toc--page-leader-content)
+    target-counter(attr(href), page, var(--vs-toc--page-counter-style));
+  display: var(--vs-toc--page-counter-display);
+}

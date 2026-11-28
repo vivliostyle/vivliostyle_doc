@@ -1,0 +1,263 @@
+@define {
+  :root {
+    --vs-prism--atrule-text-color: var(--vs-prism--text-color);
+    --vs-prism--attr-name-text-color: var(--vs-prism--text-color);
+    --vs-prism--attr-value-text-color: var(--vs-prism--text-color);
+    --vs-prism--block-code-border-radius: 0.3em;
+    --vs-prism--block-code-padding: var(--vs--pre-padding-block, 1em)
+      var(--vs--pre-padding-inline, 1em);
+    --vs-prism--boolean-text-color: var(--vs-prism--text-color);
+    --vs-prism--builtin-text-color: var(--vs-prism--text-color);
+    --vs-prism--cdata-text-color: var(--vs-prism--text-color);
+    --vs-prism--char-text-color: var(--vs-prism--text-color);
+    --vs-prism--class-name-text-color: var(--vs-prism--text-color);
+    --vs-prism--comment-text-color: var(--vs-prism--text-color);
+    --vs-prism--constant-text-color: var(--vs-prism--text-color);
+    --vs-prism--deleted-text-color: var(--vs-prism--text-color);
+    --vs-prism--doctype-text-color: var(--vs-prism--text-color);
+    --vs-prism--entity-text-color: var(--vs-prism--text-color);
+    --vs-prism--function-text-color: var(--vs-prism--text-color);
+    --vs-prism--important-text-color: var(--vs-prism--text-color);
+    --vs-prism--inline-code-border-radius: 0.3em;
+    --vs-prism--inline-code-padding: 0.1em;
+    --vs-prism--inserted-text-color: var(--vs-prism--text-color);
+    --vs-prism--keyword-text-color: var(--vs-prism--text-color);
+    --vs-prism--namespace-text-color: var(--vs-prism--text-color);
+    --vs-prism--number-text-color: var(--vs-prism--text-color);
+    --vs-prism--operator-text-color: var(--vs-prism--text-color);
+    --vs-prism--prolog-text-color: var(--vs-prism--text-color);
+    --vs-prism--property-text-color: var(--vs-prism--text-color);
+    --vs-prism--punctuation-text-color: var(--vs-prism--text-color);
+    --vs-prism--regex-text-color: var(--vs-prism--text-color);
+    --vs-prism--selector-text-color: var(--vs-prism--text-color);
+    --vs-prism--string-text-color: var(--vs-prism--text-color);
+    --vs-prism--symbol-text-color: var(--vs-prism--text-color);
+    --vs-prism--tag-text-color: var(--vs-prism--text-color);
+    --vs-prism--text-shadow: none;
+    --vs-prism--url-text-color: var(--vs-prism--text-color);
+    --vs-prism--variable-text-color: var(--vs-prism--text-color);
+  }
+}
+
+/**
+ *  The basic stylesheet lays out `pre` and the monospace text through the
+ *  `--vs--pre-*` and `--vs--monospace-*` variables, so only what Prism adds is
+ *  set here, and a `--vs--pre-*` variable wins over its Prism counterpart.
+ *  `--vs-prism--block-code-padding` is a `padding` shorthand that cannot fall
+ *  back per axis, so its default takes the `--vs--pre-padding-*` instead.
+ *  `:where()` keeps the specificity of a plain `pre` or `code` selector, so a
+ *  theme's `pre {}` or `code {}` still wins.
+ */
+code,
+pre:where([class*='language-']) {
+  word-wrap: normal;
+}
+
+/* Code blocks */
+pre:where([class*='language-']) {
+  background: var(--vs--pre-background-color, var(--vs-prism--background));
+  border-radius: var(
+    --vs--pre-border-radius,
+    var(--vs-prism--block-code-border-radius)
+  );
+  color: var(--vs--pre-text-color, var(--vs-prism--text-color));
+  padding: var(--vs-prism--block-code-padding);
+  text-shadow: var(--vs-prism--text-shadow);
+}
+
+/* Inline code */
+:where(:not(pre)) > code {
+  @var prism {
+    @var . {
+      & {
+        background: ;
+        color: ;
+        text-shadow: ;
+      }
+    }
+    @var inline-code {
+      & {
+        padding: ;
+        border-radius: ;
+      }
+    }
+  }
+}
+
+@media print {
+  pre:where([class*='language-']) {
+    line-break: anywhere;
+  }
+
+  code:where([class*='language-']),
+  pre:where([class*='language-']) {
+    text-shadow: none;
+  }
+}
+
+.token {
+  &.bold {
+    font-weight: var(--vs--bold-font-weight, bold);
+  }
+  &.italic {
+    font-style: var(--vs--emphasis-font-style, italic);
+  }
+  &.entity {
+    cursor: help;
+  }
+}
+
+@var prism {
+  .token {
+    @var atrule {
+      &.atrule {
+        color: ;
+      }
+    }
+    @var attr-name {
+      &.attr-name {
+        color: ;
+      }
+    }
+    @var attr-value {
+      &.attr-value {
+        color: ;
+      }
+    }
+    @var boolean {
+      &.boolean {
+        color: ;
+      }
+    }
+    @var builtin {
+      &.builtin {
+        color: ;
+      }
+    }
+    @var cdata {
+      &.cdata {
+        color: ;
+      }
+    }
+    @var char {
+      &.char {
+        color: ;
+      }
+    }
+    @var class-name {
+      &.class-name {
+        color: ;
+      }
+    }
+    @var comment {
+      &.comment {
+        color: ;
+      }
+    }
+    @var constant {
+      &.constant {
+        color: ;
+      }
+    }
+    @var deleted {
+      &.deleted {
+        color: ;
+      }
+    }
+    @var doctype {
+      &.doctype {
+        color: ;
+      }
+    }
+    @var entity {
+      &.entity {
+        color: ;
+      }
+    }
+    @var function {
+      &.function {
+        color: ;
+      }
+    }
+    @var important {
+      &.important {
+        color: ;
+      }
+    }
+    @var inserted {
+      &.inserted {
+        color: ;
+      }
+    }
+    @var keyword {
+      &.keyword {
+        color: ;
+      }
+    }
+    @var namespace {
+      &.namespace {
+        color: ;
+      }
+    }
+    @var number {
+      &.number {
+        color: ;
+      }
+    }
+    @var operator {
+      &.operator {
+        color: ;
+      }
+    }
+    @var prolog {
+      &.prolog {
+        color: ;
+      }
+    }
+    @var property {
+      &.property {
+        color: ;
+      }
+    }
+    @var punctuation {
+      &.punctuation {
+        color: ;
+      }
+    }
+    @var regex {
+      &.regex {
+        color: ;
+      }
+    }
+    @var selector {
+      &.selector {
+        color: ;
+      }
+    }
+    @var string {
+      &.string {
+        color: ;
+      }
+    }
+    @var symbol {
+      &.symbol {
+        color: ;
+      }
+    }
+    @var tag {
+      &.tag {
+        color: ;
+      }
+    }
+    @var url {
+      &.url {
+        color: ;
+      }
+    }
+    @var variable {
+      &.variable {
+        color: ;
+      }
+    }
+  }
+}

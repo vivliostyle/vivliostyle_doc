@@ -1,0 +1,174 @@
+.footnote-ref {
+  color: var(--vs-endnote--call-text-color, var(--vs--anchor-text-color));
+  font-family: var(--vs-endnote--call-font-family);
+  font-size: var(--vs-endnote--call-font-size);
+  font-weight: var(--vs-endnote--call-font-weight);
+  line-height: var(--vs-endnote--call-line-height);
+  margin-inline: var(--vs-endnote--call-margin-inline);
+}
+
+.footnote-ref > sup {
+  display: var(--vs-endnote--call-sup-display);
+  font-size: var(--vs-endnote--call-sup-font-size);
+  text-combine-upright: var(
+    --vs-endnote--call-sup-text-combine-upright,
+    var(--vs--sup-text-combine-upright,)
+  );
+  text-orientation: var(--vs-endnote--call-sup-text-orientation);
+  vertical-align: var(
+    --vs-endnote--call-sup-vertical-align,
+    var(--vs--sup-vertical-align, baseline)
+  );
+}
+
+a:is(.footnote-ref, .footnote-back) {
+  text-decoration: var(--vs-endnote--anchor-text-decoration);
+}
+
+[role='doc-endnotes'] {
+  border-block-end-color: var(
+    --vs-endnote--section-border-color-block-end,
+    var(--vs-endnote--section-border-color)
+  );
+  border-block-end-style: var(
+    --vs-endnote--section-border-style-block-end,
+    var(--vs-endnote--section-border-style, solid)
+  );
+  border-block-end-width: var(
+    --vs-endnote--section-border-width-block-end,
+    var(--vs-endnote--section-border-width, 0)
+  );
+  border-block-start-color: var(
+    --vs-endnote--section-border-color-block-start,
+    var(--vs-endnote--section-border-color)
+  );
+  border-block-start-style: var(
+    --vs-endnote--section-border-style-block-start,
+    var(--vs-endnote--section-border-style, solid)
+  );
+  border-block-start-width: var(
+    --vs-endnote--section-border-width-block-start,
+    var(--vs-endnote--section-border-width, 0)
+  );
+  border-inline-end-color: var(
+    --vs-endnote--section-border-color-inline-end,
+    var(--vs-endnote--section-border-color)
+  );
+  border-inline-end-style: var(
+    --vs-endnote--section-border-style-inline-end,
+    var(--vs-endnote--section-border-style, solid)
+  );
+  border-inline-end-width: var(
+    --vs-endnote--section-border-width-inline-end,
+    var(--vs-endnote--section-border-width, 0)
+  );
+  border-inline-start-color: var(
+    --vs-endnote--section-border-color-inline-start,
+    var(--vs-endnote--section-border-color)
+  );
+  border-inline-start-style: var(
+    --vs-endnote--section-border-style-inline-start,
+    var(--vs-endnote--section-border-style, solid)
+  );
+  border-inline-start-width: var(
+    --vs-endnote--section-border-width-inline-start,
+    var(--vs-endnote--section-border-width, 0)
+  );
+  color: var(--vs-endnote--section-text-color);
+  font-size: var(--vs-endnote--section-font-size);
+  letter-spacing: var(--vs-endnote--section-letter-spacing);
+  line-height: var(--vs-endnote--section-line-height);
+  margin-block: var(--vs-endnote--section-margin-block);
+  margin-inline: var(--vs-endnote--section-margin-inline);
+  padding-block: var(--vs-endnote--section-padding-block);
+  padding-inline: var(--vs-endnote--section-padding-inline);
+}
+
+[role='doc-endnotes']::before {
+  content: var(--vs-endnote--section-heading-content);
+  display: var(--vs-endnote--section-heading-display);
+  font-family: var(--vs-endnote--section-heading-font-family);
+  font-size: var(--vs-endnote--section-heading-font-size);
+  font-weight: var(--vs-endnote--section-heading-font-weight);
+  letter-spacing: var(--vs-endnote--section-heading-letter-spacing);
+  margin-block: var(--vs-endnote--section-heading-margin-block);
+  text-align: var(--vs-endnote--section-heading-text-align);
+}
+
+[role='doc-endnotes'] > ol {
+  list-style-position: var(--vs-endnote--section-ol-list-style-position);
+  list-style-type: var(--vs-endnote--section-ol-list-style-type);
+  margin-block: var(--vs-endnote--section-ol-margin-block);
+  padding-inline-start: var(--vs-endnote--section-ol-padding-inline-start);
+  text-align: var(--vs-endnote--section-ol-text-align);
+  text-indent: var(--vs-endnote--section-ol-text-indent);
+}
+
+[role='doc-endnotes'] > hr {
+  border-color: var(
+    --vs-endnote--section-hr-border-color,
+    var(--vs--hr-border-color)
+  );
+  border-block-start-style: var(
+    --vs-endnote--section-hr-border-style-block-start,
+    var(--vs--hr-border-style-block-start, solid)
+  );
+  border-block-start-width: var(
+    --vs-endnote--section-hr-border-width-block-start,
+    var(--vs--hr-border-width-block-start, 0)
+  );
+  display: var(--vs-endnote--section-hr-display);
+  inline-size: var(--vs-endnote--section-hr-size-inline);
+  margin-block: var(--vs-endnote--section-hr-margin-block);
+  margin-inline: var(--vs-endnote--section-hr-margin-inline);
+}
+
+[role='doc-endnotes'] > ol > li {
+  font-family: var(--vs-endnote--item-font-family);
+  font-size: var(--vs-endnote--item-font-size);
+  line-height: var(--vs-endnote--item-line-height);
+  margin-block: var(--vs-endnote--item-margin-block);
+  padding-inline-start: var(--vs-endnote--item-padding-inline-start);
+  text-align: var(--vs-endnote--item-text-align);
+  text-indent: var(--vs-endnote--item-text-indent);
+}
+
+[role='doc-endnotes'] > ol > li::before {
+  color: var(--vs-endnote--marker-text-color);
+  content: var(--vs-endnote--marker-content);
+  display: var(--vs-endnote--marker-display);
+  font-family: var(--vs-endnote--marker-font-family);
+  font-size: var(--vs-endnote--marker-font-size);
+  font-weight: var(--vs-endnote--marker-font-weight);
+  inline-size: var(--vs-endnote--marker-size-inline);
+  line-height: var(--vs-endnote--marker-line-height);
+  margin-inline: var(--vs-endnote--marker-margin-inline);
+  text-combine-upright: var(--vs-endnote--marker-text-combine-upright);
+  text-indent: var(--vs-endnote--marker-text-indent);
+  text-orientation: var(--vs-endnote--marker-text-orientation);
+  vertical-align: var(--vs-endnote--marker-vertical-align);
+}
+
+[role='doc-backlink'] {
+  display: var(--vs-endnote--backlink-display);
+}
+
+.footnote-ref::before {
+  content: var(--vs-endnote--call-content);
+  text-combine-upright: var(--vs-endnote--call-text-combine-upright);
+  text-orientation: var(--vs-endnote--call-text-orientation);
+  vertical-align: var(--vs-endnote--call-vertical-align);
+  inset-block-start: var(--vs-endnote--call-inset-block-start);
+}
+
+.footnote-ref {
+  counter-increment: vs-counter-endnote-call;
+}
+
+.footnote-ref::before {
+  position: relative;
+}
+
+[role='doc-endnotes'] > ol > li {
+  counter-increment: vs-counter-endnote;
+}

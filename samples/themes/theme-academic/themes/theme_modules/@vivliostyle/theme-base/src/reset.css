@@ -1,0 +1,78 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: currentColor;
+  border-width: 0;
+  border-style: solid;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/**
+ *  Logical longhands rather than the `margin` / `padding` shorthands: the
+ *  shorthands do not reliably cancel the logical properties the UA stylesheet
+ *  sets, which leaves an inline-direction remainder behind.
+ */
+body {
+  margin-block: 0;
+  margin-inline: 0;
+  line-height: inherit;
+}
+
+hr {
+  color: inherit;
+  height: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+sub,
+sup {
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+table {
+  text-indent: 0;
+  border-collapse: collapse;
+}
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin-block: 0;
+  margin-inline: 0;
+  padding-block: 0;
+  padding-inline: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  max-height: 100%;
+}

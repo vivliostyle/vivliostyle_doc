@@ -1,0 +1,484 @@
+:root {
+  --vs-border-width: 1px;
+  --vs-color-background: transparent;
+  --vs-color-background-alt: var(--vs-color-background);
+  --vs-color-border: currentColor;
+  --vs-color-border-alt: var(--vs-color-border);
+  --vs-color-foreground: #000;
+  --vs-color-foreground-alt: var(--vs-color-foreground);
+  --vs-column-fill: balance;
+  --vs-column-gap: 1rem;
+  --vs-column-rule-color: var(--vs-color-border);
+  --vs-column-rule-style: solid;
+  --vs-column-rule-width: 0;
+  --vs-columns: 1;
+  --vs-counter-style: decimal;
+  --vs-font-family: sans-serif;
+  --vs-font-family-alt: var(--vs-font-family);
+  --vs-font-family-monospace: monospace;
+  --vs-font-feature-settings: normal;
+  --vs-font-kerning: auto;
+  --vs-font-size: 100%;
+  --vs-font-stretch: normal;
+  --vs-font-style: normal;
+  --vs-font-synthesis: weight style small-caps;
+  --vs-font-variant: normal;
+  --vs-font-variant-numeric: normal;
+  --vs-font-variation-settings: normal;
+  --vs-font-weight: 400;
+  --vs-font-weight-bold: 700;
+  --vs-hanging-punctuation: none;
+  --vs-hyphens: auto;
+  --vs-letter-spacing: 0;
+  --vs-line-break: strict;
+  --vs-line-height: 1.5;
+  --vs-orphans: var(--vs-widows-orphans);
+  --vs-overflow-wrap: anywhere;
+  --vs-spacing-inline-indent: min(2ch, 5vw);
+  --vs-spacing-rlh: calc(var(--vs-line-height) * 1rem);
+  --vs-tab-size: 4;
+  --vs-text-align: start;
+  --vs-text-orientation: mixed;
+  --vs-text-spacing: auto;
+  --vs-text-underline-offset: auto;
+  --vs-text-underline-position: left;
+  --vs-widows: var(--vs-widows-orphans);
+  --vs-widows-orphans: 1;
+  --vs-word-break: normal;
+  --vs-word-spacing: normal;
+  --vs-writing-mode: horizontal-tb;
+
+  --vs--anchor-text-color: var(--vs-color-foreground);
+  --vs--anchor-text-decoration: underline;
+  --vs--big-font-size: 1.17em;
+  --vs--blockquote-border-color: var(--vs-color-border);
+  --vs--blockquote-margin-block: var(--vs-spacing-rlh);
+  --vs--blockquote-margin-inline: var(--vs-spacing-inline-indent) 0;
+  --vs--bold-font-weight: var(--vs-font-weight-bold);
+  --vs--cite-font-style: italic;
+  --vs--crossref-call-text-decoration: none;
+  --vs--dd-margin-inline-start: var(--vs-spacing-inline-indent);
+  --vs--del-text-decoration: line-through;
+  --vs--emphasis-font-style: italic;
+  --vs--figcaption-break-inside: avoid;
+  --vs--figcaption-text-indent: 0;
+  --vs--figure-align-items: center;
+  --vs--figure-break-inside: avoid;
+  --vs--figure-display: flex;
+  --vs--figure-flex-direction: column;
+  --vs--figure-gap: var(--vs-spacing-rlh);
+  --vs--figure-item-max-size-block: 100%;
+  --vs--figure-item-max-size-inline: 100%;
+  --vs--figure-margin-block: var(--vs-spacing-rlh);
+  --vs--h1-font-size: 2em;
+  --vs--h2-font-size: 1.5em;
+  --vs--h3-font-size: 1.17em;
+  --vs--h5-font-size: 0.83em;
+  --vs--h6-font-size: 0.67em;
+  --vs--heading-border-color: var(--vs-color-border);
+  --vs--heading-break-after: avoid;
+  --vs--heading-break-inside: avoid;
+  --vs--heading-font-weight: var(--vs-font-weight-bold);
+  --vs--heading-hyphens: none;
+  --vs--heading-margin-block: var(--vs-spacing-rlh);
+  --vs--heading-text-indent: 0;
+  --vs--hr-border-color: var(--vs-color-border);
+  --vs--hr-border-width-block-start: var(--vs-border-width);
+  --vs--hr-margin-block: var(--vs-spacing-rlh);
+  --vs--img-image-resolution: from-image;
+  --vs--lists-margin-block: var(--vs-spacing-rlh);
+  --vs--lists-padding-inline-start: 2rem;
+  --vs--lists-text-indent: 0;
+  --vs--monospace-font-family: var(--vs-font-family-monospace);
+  --vs--monospace-font-kerning: none;
+  --vs--monospace-hyphens: none;
+  --vs--monospace-text-spacing: none;
+  --vs--ol-list-style-type: decimal;
+  --vs--p-margin-block: var(--vs-spacing-rlh);
+  --vs--p-text-align: justify;
+  --vs--p-text-indent: 0;
+  --vs--pre-border-color: var(--vs-color-border);
+  --vs--pre-margin-block: var(--vs-spacing-rlh);
+  --vs--pre-overflow-x: auto;
+  --vs--pre-text-align: start;
+  --vs--pre-white-space: pre;
+  --vs--pre-word-break: break-all;
+  --vs--rt-font-size: 0.5em;
+  --vs--rt-letter-spacing: normal;
+  --vs--small-font-size: 0.83em;
+  --vs--sub-font-size: 0.8em;
+  --vs--sub-inset-block-end: -0.25em;
+  --vs--sub-line-height: 0;
+  --vs--sup-font-size: 0.8em;
+  --vs--sup-inset-block-start: -0.5em;
+  --vs--sup-line-height: 0;
+  --vs--table-border-collapse: collapse;
+  --vs--table-border-color: var(--vs-color-border);
+  --vs--table-border-width: var(--vs-border-width);
+  --vs--table-break-inside: avoid;
+  --vs--table-cell-padding-block: 0.25rem;
+  --vs--table-cell-padding-inline: 0.5rem;
+  --vs--table-cell-vertical-align: middle;
+  --vs--table-container-overflow-x: auto;
+  --vs--table-margin-block: var(--vs-spacing-rlh);
+  --vs--table-margin-inline: auto;
+  --vs--table-max-size-block: 100%;
+  --vs--table-max-size-inline: 100%;
+  --vs--ul-list-style-type: disc;
+
+  --vs-appendix--call-content: var(--vs-appendix--label)
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-appendix,
+      var(--vs-appendix--counter-style, var(--vs-counter-style))
+    );
+  --vs-appendix--counter-style: upper-alpha;
+  --vs-appendix--label: 'Appendix ';
+  --vs-appendix--marker-content: var(--vs-appendix--label)
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-appendix,
+      var(--vs-appendix--counter-style, var(--vs-counter-style))
+    )
+    ' ';
+  --vs-appendix--root-counter-reset: vs-counter-appendix
+    var(--vs-appendix--root-counter-appendix,);
+
+  --vs-citation--call-content: '['
+    target-counter(
+      attr(href),
+      vs-counter-cite,
+      var(--vs-citation--counter-style, var(--vs-counter-style))
+    )
+    ']';
+  --vs-citation--items-border-color: var(--vs-color-border);
+  --vs-citation--items-margin-block: var(--vs--lists-margin-block);
+  --vs-citation--items-padding-inline-start: var(
+    --vs--ol-padding-inline-start,
+    var(--vs--lists-padding-inline-start)
+  );
+  --vs-citation--marker-content: '['
+    counter(
+      vs-counter-cite,
+      var(--vs-citation--counter-style, var(--vs-counter-style))
+    )
+    ']';
+  --vs-citation--marker-inset-inline-start: -2rem;
+  --vs-citation--root-counter-reset: vs-counter-cite
+    var(--vs-citation--root-counter-cite,);
+
+  --vs-endnote--call-font-size: 0.8em;
+  --vs-endnote--root-counter-reset: vs-counter-endnote
+    var(--vs-endnote--root-counter-endnote,) vs-counter-endnote-call
+    var(--vs-endnote--root-counter-endnote-call,);
+  --vs-endnote--section-border-color: var(--vs-color-border);
+  --vs-endnote--section-heading-display: block;
+  --vs-endnote--section-heading-margin-block: var(--vs-spacing-rlh);
+  --vs-endnote--section-hr-display: block;
+  --vs-endnote--section-hr-margin-block: var(--vs--hr-margin-block);
+  --vs-endnote--section-margin-block: var(--vs-spacing-rlh);
+  --vs-endnote--section-ol-list-style-type: decimal;
+  --vs-endnote--section-ol-margin-block: var(--vs--lists-margin-block);
+  --vs-endnote--section-ol-padding-inline-start: var(
+    --vs--ol-padding-inline-start,
+    var(--vs--lists-padding-inline-start)
+  );
+
+  --vs-equation--call-content: var(--vs-equation--label) '('
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-eq,
+      var(--vs-equation--counter-style, var(--vs-counter-style))
+    )
+    ')';
+  --vs-equation--item-text-align: center;
+  --vs-equation--label: 'Eq. ';
+  --vs-equation--margin-block: var(--vs-spacing-rlh);
+  --vs-equation--marker-content: '('
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-eq,
+      var(--vs-equation--counter-style, var(--vs-counter-style))
+    )
+    ')';
+  --vs-equation--root-counter-reset: vs-counter-eq
+    var(--vs-equation--root-counter-eq,);
+
+  --vs-figure--call-content: var(--vs-figure--label)
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-fig,
+      var(--vs-figure--counter-style, var(--vs-counter-style))
+    );
+  --vs-figure--label: 'Figure ';
+  --vs-figure--marker-content: var(--vs-figure--label)
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-fig,
+      var(--vs-figure--counter-style, var(--vs-counter-style))
+    )
+    ': ';
+  --vs-figure--root-counter-reset: vs-counter-fig
+    var(--vs-figure--root-counter-fig,);
+
+  --vs-footnote--area-before-display: block;
+  --vs-footnote--area-before-margin-block: var(--vs--hr-margin-block);
+  --vs-footnote--area-margin-block: var(--vs-spacing-rlh);
+  --vs-footnote--call-content: '*'
+    counter(
+      vs-counter-footnote,
+      var(--vs-footnote--counter-style, var(--vs-counter-style))
+    );
+  --vs-footnote--call-font-size: 0.8em;
+  --vs-footnote--call-inset-block-start: var(--vs--sup-inset-block-start);
+  --vs-footnote--marker-content: counter(
+      vs-counter-footnote,
+      var(--vs-footnote--counter-style, var(--vs-counter-style))
+    )
+    '. ';
+  --vs-footnote--root-counter-reset: vs-counter-footnote
+    var(--vs-footnote--root-counter-footnote,);
+
+  --vs-listing--call-content: var(--vs-listing--label)
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-lst,
+      var(--vs-listing--counter-style, var(--vs-counter-style))
+    );
+  --vs-listing--label: 'Listing ';
+  --vs-listing--marker-content: var(--vs-listing--label)
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-lst,
+      var(--vs-listing--counter-style, var(--vs-counter-style))
+    )
+    ': ';
+  --vs-listing--root-counter-reset: vs-counter-lst
+    var(--vs-listing--root-counter-lst,);
+
+  --vs-math--display-break-inside: avoid;
+  --vs-math--display-margin-block: var(--vs-spacing-rlh);
+  --vs-math--display-margin-inline: auto;
+  --vs-math--display-size-inline: fit-content;
+  --vs-math--font-family:
+    'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math;
+  --vs-math--font-style: normal;
+
+  --vs-page--background-color: var(--vs-color-background);
+  --vs-page--bleed: 0;
+  --vs-page--border-color: var(--vs-color-border);
+  --vs-page--call-content: target-counter(attr(href), page);
+  --vs-page--cover-page-mbox-visibility: hidden;
+  --vs-page--margin: 18mm;
+  --vs-page--mbox-text-color: var(--vs-color-foreground);
+  --vs-page--mbox-visibility: visible;
+  --vs-page--mbox-writing-mode: horizontal-tb;
+
+  --vs-prism--atrule-text-color: var(--vs-prism--text-color);
+  --vs-prism--attr-name-text-color: var(--vs-prism--text-color);
+  --vs-prism--attr-value-text-color: var(--vs-prism--text-color);
+  --vs-prism--block-code-border-radius: 0.3em;
+  --vs-prism--block-code-padding: var(--vs--pre-padding-block, 1em)
+    var(--vs--pre-padding-inline, 1em);
+  --vs-prism--boolean-text-color: var(--vs-prism--text-color);
+  --vs-prism--builtin-text-color: var(--vs-prism--text-color);
+  --vs-prism--cdata-text-color: var(--vs-prism--text-color);
+  --vs-prism--char-text-color: var(--vs-prism--text-color);
+  --vs-prism--class-name-text-color: var(--vs-prism--text-color);
+  --vs-prism--comment-text-color: var(--vs-prism--text-color);
+  --vs-prism--constant-text-color: var(--vs-prism--text-color);
+  --vs-prism--deleted-text-color: var(--vs-prism--text-color);
+  --vs-prism--doctype-text-color: var(--vs-prism--text-color);
+  --vs-prism--entity-text-color: var(--vs-prism--text-color);
+  --vs-prism--function-text-color: var(--vs-prism--text-color);
+  --vs-prism--important-text-color: var(--vs-prism--text-color);
+  --vs-prism--inline-code-border-radius: 0.3em;
+  --vs-prism--inline-code-padding: 0.1em;
+  --vs-prism--inserted-text-color: var(--vs-prism--text-color);
+  --vs-prism--keyword-text-color: var(--vs-prism--text-color);
+  --vs-prism--namespace-text-color: var(--vs-prism--text-color);
+  --vs-prism--number-text-color: var(--vs-prism--text-color);
+  --vs-prism--operator-text-color: var(--vs-prism--text-color);
+  --vs-prism--prolog-text-color: var(--vs-prism--text-color);
+  --vs-prism--property-text-color: var(--vs-prism--text-color);
+  --vs-prism--punctuation-text-color: var(--vs-prism--text-color);
+  --vs-prism--regex-text-color: var(--vs-prism--text-color);
+  --vs-prism--selector-text-color: var(--vs-prism--text-color);
+  --vs-prism--string-text-color: var(--vs-prism--text-color);
+  --vs-prism--symbol-text-color: var(--vs-prism--text-color);
+  --vs-prism--tag-text-color: var(--vs-prism--text-color);
+  --vs-prism--text-shadow: none;
+  --vs-prism--url-text-color: var(--vs-prism--text-color);
+  --vs-prism--variable-text-color: var(--vs-prism--text-color);
+
+  --vs-section--call-content: var(--vs-section--label)
+    var(--vs-section--call-counter-content);
+  --vs-section--call-counter-content: target-counters(
+    attr(href),
+    vs-counter-sections,
+    var(--vs-section--counter-delimiter),
+    var(--vs-section--counter-style, var(--vs-counter-style))
+  );
+  --vs-section--counter-delimiter: '.';
+  --vs-section--label: 'Section ';
+  --vs-section--marker-content: var(--vs-section--marker-counter-content);
+  --vs-section--marker-counter-content: counters(
+    vs-counter-sections,
+    var(--vs-section--counter-delimiter),
+    var(--vs-section--counter-style, var(--vs-counter-style))
+  );
+  --vs-section--marker-display: none;
+  --vs-section--marker-margin-inline-end: 1ch;
+  --vs-section--root-counter-reset: vs-counter-sections
+    var(--vs-section--root-counter-sections,) vs-counter-sec-h1
+    var(--vs-section--root-counter-sec-h1,) vs-counter-sec-h2
+    var(--vs-section--root-counter-sec-h2,) vs-counter-sec-h3
+    var(--vs-section--root-counter-sec-h3,) vs-counter-sec-h4
+    var(--vs-section--root-counter-sec-h4,) vs-counter-sec-h5
+    var(--vs-section--root-counter-sec-h5,) vs-counter-sec-h6
+    var(--vs-section--root-counter-sec-h6,);
+
+  --vs-sidenote--break-inside: avoid;
+  --vs-sidenote--call-content: target-counter(
+    attr(href),
+    vs-counter-sidenote,
+    var(--vs-sidenote--counter-style, var(--vs-counter-style))
+  );
+  --vs-sidenote--call-font-size: 0.8em;
+  --vs-sidenote--call-inset-block-start: var(--vs--sup-inset-block-start);
+  --vs-sidenote--clear: inline-end;
+  --vs-sidenote--float: inline-end;
+  --vs-sidenote--font-size: 0.8em;
+  --vs-sidenote--margin-block: 0 var(--vs-spacing-rlh);
+  --vs-sidenote--margin-inline: 1em 0;
+  --vs-sidenote--marker-content: counter(
+      vs-counter-sidenote,
+      var(--vs-sidenote--counter-style, var(--vs-counter-style))
+    )
+    '. ';
+  --vs-sidenote--root-counter-reset: vs-counter-sidenote
+    var(--vs-sidenote--root-counter-sidenote,);
+  --vs-sidenote--size-inline: 30%;
+  --vs-sidenote--text-align: start;
+  --vs-sidenote--text-indent: 0;
+
+  --vs-table--call-content: var(--vs-table--label)
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-tbl,
+      var(--vs-table--counter-style, var(--vs-counter-style))
+    );
+  --vs-table--label: 'Table ';
+  --vs-table--marker-content: var(--vs-table--label)
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-tbl,
+      var(--vs-table--counter-style, var(--vs-counter-style))
+    )
+    ': ';
+  --vs-table--root-counter-reset: vs-counter-tbl
+    var(--vs-table--root-counter-tbl,);
+
+  --vs-theorem--call-content: var(--vs-theorem--label)
+    var(--vs-crossref-call-counter-prefix, '')
+    target-counter(
+      attr(href),
+      vs-counter-thm,
+      var(--vs-theorem--counter-style, var(--vs-counter-style))
+    );
+  --vs-theorem--label: 'Theorem ';
+  --vs-theorem--margin-block: var(--vs-spacing-rlh);
+  --vs-theorem--marker-suffix: '. ';
+  --vs-theorem--root-counter-reset: vs-counter-thm
+    var(--vs-theorem--root-counter-thm,);
+
+  --vs-toc--anchor-align-items: baseline;
+  --vs-toc--marker-content: counters(vs-counter-toc, '.') ' ';
+  --vs-toc--marker-display: none;
+  --vs-toc--marker-padding-inline-end: 1ch;
+  --vs-toc--marker-text-align: end;
+  --vs-toc--ol-indent-size: 2rem;
+  --vs-toc--page-counter-style: decimal;
+  --vs-toc--page-leader-content: leader('.') ' ';
+}
+
+:root:lang(ja) {
+  --vs-appendix--label: '付録';
+  --vs-appendix--marker-content: var(--vs-appendix--label)
+    var(--vs-crossref-marker-counter-prefix, '')
+    counter(
+      vs-counter-appendix,
+      var(--vs-appendix--counter-style, var(--vs-counter-style))
+    )
+    '　';
+
+  --vs-equation--label: '式';
+
+  --vs-figure--label: '図';
+
+  --vs-listing--label: 'リスト';
+
+  --vs-section--call-content: var(--vs-section--call-counter-content)
+    var(--vs-section--label);
+  --vs-section--label: '節';
+
+  --vs-table--label: '表';
+
+  --vs-theorem--label: '定理';
+  --vs-theorem--marker-suffix: '　';
+}
+
+@media (hover: hover) {
+  a:hover {
+    --vs--anchor-text-decoration: none;
+  }
+
+  a[data-ref]:hover {
+    --vs--crossref-call-text-decoration: underline;
+  }
+
+  a:is(.footnote-ref, .footnote-back):hover {
+    --vs-endnote--anchor-text-decoration: underline;
+  }
+
+  :is([id='toc'], [role='doc-toc']) li > a:hover {
+    --vs-toc--anchor-text-decoration: underline;
+  }
+}
+
+@media print {
+  :root {
+    --vs--pre-overflow-x: visible;
+    --vs--pre-white-space: pre-wrap;
+    --vs--table-container-overflow-x: visible;
+
+    --vs-endnote--backlink-display: none;
+  }
+}
+
+@media screen {
+  :root {
+    --vs-appendix--call-content: var(--vs-appendix--label) '???';
+
+    --vs-citation--call-content: '[???]';
+
+    --vs-equation--call-content: var(--vs-equation--label) '(???)';
+
+    --vs-figure--call-content: var(--vs-figure--label) '???';
+
+    --vs-listing--call-content: var(--vs-listing--label) '???';
+
+    --vs-page--call-content: '???';
+
+    --vs-sidenote--call-content: '*';
+
+    --vs-table--call-content: var(--vs-table--label) '???';
+
+    --vs-theorem--call-content: var(--vs-theorem--label) '???';
+  }
+}

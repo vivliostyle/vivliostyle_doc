@@ -1,0 +1,3084 @@
+@page {
+  size: var(--vs-page--size);
+  width: var(--vs-page--width);
+  height: var(--vs-page--height);
+  marks: var(--vs-page--marks);
+  bleed: var(--vs-page--bleed);
+  background-color: var(--vs-page--background-color);
+  background-image: var(--vs-page--background-image);
+  background-position: var(--vs-page--background-position);
+  background-size: var(--vs-page--background-size);
+  border-bottom-color: var(
+    --vs-page--border-color-bottom,
+    var(--vs-page--border-color)
+  );
+  border-bottom-style: var(
+    --vs-page--border-style-bottom,
+    var(--vs-page--border-style, solid)
+  );
+  border-bottom-width: var(
+    --vs-page--border-width-bottom,
+    var(--vs-page--border-width, 0)
+  );
+  border-left-color: var(
+    --vs-page--border-color-left,
+    var(--vs-page--border-color)
+  );
+  border-left-style: var(
+    --vs-page--border-style-left,
+    var(--vs-page--border-style, solid)
+  );
+  border-left-width: var(
+    --vs-page--border-width-left,
+    var(--vs-page--border-width, 0)
+  );
+  border-right-color: var(
+    --vs-page--border-color-right,
+    var(--vs-page--border-color)
+  );
+  border-right-style: var(
+    --vs-page--border-style-right,
+    var(--vs-page--border-style, solid)
+  );
+  border-right-width: var(
+    --vs-page--border-width-right,
+    var(--vs-page--border-width, 0)
+  );
+  border-top-color: var(
+    --vs-page--border-color-top,
+    var(--vs-page--border-color)
+  );
+  border-top-style: var(
+    --vs-page--border-style-top,
+    var(--vs-page--border-style, solid)
+  );
+  border-top-width: var(
+    --vs-page--border-width-top,
+    var(--vs-page--border-width, 0)
+  );
+  margin-bottom: var(--vs-page--margin-bottom, var(--vs-page--margin));
+  margin-top: var(--vs-page--margin-top, var(--vs-page--margin));
+  padding-bottom: var(--vs-page--padding-bottom, var(--vs-page--padding));
+  padding-top: var(--vs-page--padding-top, var(--vs-page--padding));
+}
+
+@page :left {
+  margin-left: var(
+    --vs-page--margin-left,
+    var(--vs-page--margin-outside, var(--vs-page--margin))
+  );
+  margin-right: var(
+    --vs-page--margin-right,
+    var(--vs-page--margin-inside, var(--vs-page--margin))
+  );
+  padding-left: var(
+    --vs-page--padding-left,
+    var(--vs-page--padding-outside, var(--vs-page--padding))
+  );
+  padding-right: var(
+    --vs-page--padding-right,
+    var(--vs-page--padding-inside, var(--vs-page--padding))
+  );
+}
+
+@page :right {
+  margin-left: var(
+    --vs-page--margin-left,
+    var(--vs-page--margin-inside, var(--vs-page--margin))
+  );
+  margin-right: var(
+    --vs-page--margin-right,
+    var(--vs-page--margin-outside, var(--vs-page--margin))
+  );
+  padding-left: var(
+    --vs-page--padding-left,
+    var(--vs-page--padding-inside, var(--vs-page--padding))
+  );
+  padding-right: var(
+    --vs-page--padding-right,
+    var(--vs-page--padding-outside, var(--vs-page--padding))
+  );
+}
+
+@page {
+  @top-left-corner {
+    border-bottom-color: var(
+      --vs-page--mbox-top-left-corner-border-color-bottom,
+      var(--vs-page--mbox-top-border-color-bottom)
+    );
+    border-bottom-style: var(
+      --vs-page--mbox-top-left-corner-border-style-bottom,
+      var(--vs-page--mbox-top-border-style-bottom, solid)
+    );
+    border-bottom-width: var(
+      --vs-page--mbox-top-left-corner-border-width-bottom,
+      var(--vs-page--mbox-top-border-width-bottom, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-top-left-corner-margin-bottom,
+      var(--vs-page--mbox-top-margin-bottom)
+    );
+    margin-top: var(
+      --vs-page--mbox-top-left-corner-margin-top,
+      var(--vs-page--mbox-top-margin-top, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-bottom: var(
+      --vs-page--mbox-top-left-corner-padding-bottom,
+      var(--vs-page--mbox-top-padding-bottom)
+    );
+    padding-top: var(
+      --vs-page--mbox-top-left-corner-padding-top,
+      var(--vs-page--mbox-top-padding-top, var(--vs-page--bleed))
+    );
+    border-right-color: var(
+      --vs-page--mbox-top-left-corner-border-color-right,
+      var(--vs-page--mbox-left-border-color-right)
+    );
+    border-right-style: var(
+      --vs-page--mbox-top-left-corner-border-style-right,
+      var(--vs-page--mbox-left-border-style-right, solid)
+    );
+    border-right-width: var(
+      --vs-page--mbox-top-left-corner-border-width-right,
+      var(--vs-page--mbox-left-border-width-right, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-top-left-corner-margin-left,
+      var(--vs-page--mbox-left-margin-left, calc(var(--vs-page--bleed) * -1))
+    );
+    margin-right: var(
+      --vs-page--mbox-top-left-corner-margin-right,
+      var(--vs-page--mbox-left-margin-right)
+    );
+    padding-left: var(
+      --vs-page--mbox-top-left-corner-padding-left,
+      var(--vs-page--mbox-left-padding-left, var(--vs-page--bleed))
+    );
+    padding-right: var(
+      --vs-page--mbox-top-left-corner-padding-right,
+      var(--vs-page--mbox-left-padding-right)
+    );
+    background-color: var(
+      --vs-page--mbox-top-left-corner-background-color,
+      var(
+        --vs-page--mbox-top-background-color,
+        var(
+          --vs-page--mbox-left-background-color,
+          var(--vs-page--mbox-background-color)
+        )
+      )
+    );
+    color: var(
+      --vs-page--mbox-top-left-corner-text-color,
+      var(
+        --vs-page--mbox-top-text-color,
+        var(--vs-page--mbox-left-text-color, var(--vs-page--mbox-text-color))
+      )
+    );
+    font-family: var(
+      --vs-page--mbox-top-left-corner-font-family,
+      var(
+        --vs-page--mbox-top-font-family,
+        var(--vs-page--mbox-left-font-family, var(--vs-page--mbox-font-family))
+      )
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-top-left-corner-font-feature-settings,
+      var(
+        --vs-page--mbox-top-font-feature-settings,
+        var(
+          --vs-page--mbox-left-font-feature-settings,
+          var(--vs-page--mbox-font-feature-settings)
+        )
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-top-left-corner-font-kerning,
+      var(
+        --vs-page--mbox-top-font-kerning,
+        var(
+          --vs-page--mbox-left-font-kerning,
+          var(--vs-page--mbox-font-kerning)
+        )
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-top-left-corner-font-size,
+      var(
+        --vs-page--mbox-top-font-size,
+        var(--vs-page--mbox-left-font-size, var(--vs-page--mbox-font-size))
+      )
+    );
+    font-stretch: var(
+      --vs-page--mbox-top-left-corner-font-stretch,
+      var(
+        --vs-page--mbox-top-font-stretch,
+        var(
+          --vs-page--mbox-left-font-stretch,
+          var(--vs-page--mbox-font-stretch)
+        )
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-top-left-corner-font-style,
+      var(
+        --vs-page--mbox-top-font-style,
+        var(--vs-page--mbox-left-font-style, var(--vs-page--mbox-font-style))
+      )
+    );
+    font-variant: var(
+      --vs-page--mbox-top-left-corner-font-variant,
+      var(
+        --vs-page--mbox-top-font-variant,
+        var(
+          --vs-page--mbox-left-font-variant,
+          var(--vs-page--mbox-font-variant)
+        )
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-top-left-corner-font-variation-settings,
+      var(
+        --vs-page--mbox-top-font-variation-settings,
+        var(
+          --vs-page--mbox-left-font-variation-settings,
+          var(--vs-page--mbox-font-variation-settings)
+        )
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-top-left-corner-font-weight,
+      var(
+        --vs-page--mbox-top-font-weight,
+        var(--vs-page--mbox-left-font-weight, var(--vs-page--mbox-font-weight))
+      )
+    );
+    inline-size: var(
+      --vs-page--mbox-top-left-corner-size-inline,
+      var(
+        --vs-page--mbox-top-size-inline,
+        var(--vs-page--mbox-left-size-inline, var(--vs-page--mbox-size-inline))
+      )
+    );
+    letter-spacing: var(
+      --vs-page--mbox-top-left-corner-letter-spacing,
+      var(
+        --vs-page--mbox-top-letter-spacing,
+        var(
+          --vs-page--mbox-left-letter-spacing,
+          var(--vs-page--mbox-letter-spacing)
+        )
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-top-left-corner-line-height,
+      var(
+        --vs-page--mbox-top-line-height,
+        var(--vs-page--mbox-left-line-height, var(--vs-page--mbox-line-height))
+      )
+    );
+    text-spacing: var(
+      --vs-page--mbox-top-left-corner-text-spacing,
+      var(
+        --vs-page--mbox-top-text-spacing,
+        var(
+          --vs-page--mbox-left-text-spacing,
+          var(--vs-page--mbox-text-spacing)
+        )
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-top-left-corner-text-transform,
+      var(
+        --vs-page--mbox-top-text-transform,
+        var(
+          --vs-page--mbox-left-text-transform,
+          var(--vs-page--mbox-text-transform)
+        )
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-top-left-corner-vertical-align,
+      var(
+        --vs-page--mbox-top-vertical-align,
+        var(
+          --vs-page--mbox-left-vertical-align,
+          var(--vs-page--mbox-vertical-align, middle)
+        )
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-top-left-corner-visibility,
+      var(
+        --vs-page--mbox-top-visibility,
+        var(--vs-page--mbox-left-visibility, var(--vs-page--mbox-visibility))
+      )
+    );
+    writing-mode: var(
+      --vs-page--mbox-top-left-corner-writing-mode,
+      var(
+        --vs-page--mbox-top-writing-mode,
+        var(
+          --vs-page--mbox-left-writing-mode,
+          var(--vs-page--mbox-writing-mode)
+        )
+      )
+    );
+  }
+
+  @top-left {
+    margin-right: var(--vs-page--mbox-top-left-margin-right);
+    padding-right: var(--vs-page--mbox-top-left-padding-right);
+    margin-left: var(
+      --vs-page--mbox-top-left-margin-left,
+      var(--vs-page--mbox-left-inner-margin-left)
+    );
+    padding-left: var(
+      --vs-page--mbox-top-left-padding-left,
+      var(--vs-page--mbox-left-inner-padding-left)
+    );
+    border-bottom-color: var(
+      --vs-page--mbox-top-left-border-color-bottom,
+      var(--vs-page--mbox-top-border-color-bottom)
+    );
+    border-bottom-style: var(
+      --vs-page--mbox-top-left-border-style-bottom,
+      var(--vs-page--mbox-top-border-style-bottom, solid)
+    );
+    border-bottom-width: var(
+      --vs-page--mbox-top-left-border-width-bottom,
+      var(--vs-page--mbox-top-border-width-bottom, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-top-left-margin-bottom,
+      var(--vs-page--mbox-top-margin-bottom)
+    );
+    margin-top: var(
+      --vs-page--mbox-top-left-margin-top,
+      var(--vs-page--mbox-top-margin-top, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-bottom: var(
+      --vs-page--mbox-top-left-padding-bottom,
+      var(--vs-page--mbox-top-padding-bottom)
+    );
+    padding-top: var(
+      --vs-page--mbox-top-left-padding-top,
+      var(--vs-page--mbox-top-padding-top, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-top-left-background-color,
+      var(
+        --vs-page--mbox-top-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-top-left-text-color,
+      var(--vs-page--mbox-top-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-top-left-font-family,
+      var(--vs-page--mbox-top-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-top-left-font-feature-settings,
+      var(
+        --vs-page--mbox-top-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-top-left-font-kerning,
+      var(--vs-page--mbox-top-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-top-left-font-size,
+      var(--vs-page--mbox-top-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-top-left-font-stretch,
+      var(--vs-page--mbox-top-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-top-left-font-style,
+      var(--vs-page--mbox-top-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-top-left-font-variant,
+      var(--vs-page--mbox-top-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-top-left-font-variation-settings,
+      var(
+        --vs-page--mbox-top-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-top-left-font-weight,
+      var(--vs-page--mbox-top-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-top-left-size-inline,
+      var(--vs-page--mbox-top-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-top-left-letter-spacing,
+      var(
+        --vs-page--mbox-top-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-top-left-line-height,
+      var(--vs-page--mbox-top-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-top-left-text-spacing,
+      var(--vs-page--mbox-top-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-top-left-text-transform,
+      var(
+        --vs-page--mbox-top-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-top-left-vertical-align,
+      var(
+        --vs-page--mbox-top-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-top-left-visibility,
+      var(--vs-page--mbox-top-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-top-left-writing-mode,
+      var(--vs-page--mbox-top-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @top-center {
+    content: var(--vs-page--mbox-top-center-content, '');
+    margin-left: var(--vs-page--mbox-top-center-margin-left);
+    margin-right: var(--vs-page--mbox-top-center-margin-right);
+    padding-left: var(--vs-page--mbox-top-center-padding-left);
+    padding-right: var(--vs-page--mbox-top-center-padding-right);
+    border-bottom-color: var(
+      --vs-page--mbox-top-center-border-color-bottom,
+      var(--vs-page--mbox-top-border-color-bottom)
+    );
+    border-bottom-style: var(
+      --vs-page--mbox-top-center-border-style-bottom,
+      var(--vs-page--mbox-top-border-style-bottom, solid)
+    );
+    border-bottom-width: var(
+      --vs-page--mbox-top-center-border-width-bottom,
+      var(--vs-page--mbox-top-border-width-bottom, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-top-center-margin-bottom,
+      var(--vs-page--mbox-top-margin-bottom)
+    );
+    margin-top: var(
+      --vs-page--mbox-top-center-margin-top,
+      var(--vs-page--mbox-top-margin-top, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-bottom: var(
+      --vs-page--mbox-top-center-padding-bottom,
+      var(--vs-page--mbox-top-padding-bottom)
+    );
+    padding-top: var(
+      --vs-page--mbox-top-center-padding-top,
+      var(--vs-page--mbox-top-padding-top, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-top-center-background-color,
+      var(
+        --vs-page--mbox-top-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-top-center-text-color,
+      var(--vs-page--mbox-top-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-top-center-font-family,
+      var(--vs-page--mbox-top-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-top-center-font-feature-settings,
+      var(
+        --vs-page--mbox-top-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-top-center-font-kerning,
+      var(--vs-page--mbox-top-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-top-center-font-size,
+      var(--vs-page--mbox-top-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-top-center-font-stretch,
+      var(--vs-page--mbox-top-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-top-center-font-style,
+      var(--vs-page--mbox-top-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-top-center-font-variant,
+      var(--vs-page--mbox-top-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-top-center-font-variation-settings,
+      var(
+        --vs-page--mbox-top-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-top-center-font-weight,
+      var(--vs-page--mbox-top-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-top-center-size-inline,
+      var(--vs-page--mbox-top-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-top-center-letter-spacing,
+      var(
+        --vs-page--mbox-top-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-top-center-line-height,
+      var(--vs-page--mbox-top-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-top-center-text-spacing,
+      var(--vs-page--mbox-top-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-top-center-text-transform,
+      var(
+        --vs-page--mbox-top-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-top-center-vertical-align,
+      var(
+        --vs-page--mbox-top-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-top-center-visibility,
+      var(--vs-page--mbox-top-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-top-center-writing-mode,
+      var(--vs-page--mbox-top-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @top-right {
+    margin-left: var(--vs-page--mbox-top-right-margin-left);
+    padding-left: var(--vs-page--mbox-top-right-padding-left);
+    margin-right: var(
+      --vs-page--mbox-top-right-margin-right,
+      var(--vs-page--mbox-right-inner-margin-right)
+    );
+    padding-right: var(
+      --vs-page--mbox-top-right-padding-right,
+      var(--vs-page--mbox-right-inner-padding-right)
+    );
+    border-bottom-color: var(
+      --vs-page--mbox-top-right-border-color-bottom,
+      var(--vs-page--mbox-top-border-color-bottom)
+    );
+    border-bottom-style: var(
+      --vs-page--mbox-top-right-border-style-bottom,
+      var(--vs-page--mbox-top-border-style-bottom, solid)
+    );
+    border-bottom-width: var(
+      --vs-page--mbox-top-right-border-width-bottom,
+      var(--vs-page--mbox-top-border-width-bottom, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-top-right-margin-bottom,
+      var(--vs-page--mbox-top-margin-bottom)
+    );
+    margin-top: var(
+      --vs-page--mbox-top-right-margin-top,
+      var(--vs-page--mbox-top-margin-top, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-bottom: var(
+      --vs-page--mbox-top-right-padding-bottom,
+      var(--vs-page--mbox-top-padding-bottom)
+    );
+    padding-top: var(
+      --vs-page--mbox-top-right-padding-top,
+      var(--vs-page--mbox-top-padding-top, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-top-right-background-color,
+      var(
+        --vs-page--mbox-top-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-top-right-text-color,
+      var(--vs-page--mbox-top-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-top-right-font-family,
+      var(--vs-page--mbox-top-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-top-right-font-feature-settings,
+      var(
+        --vs-page--mbox-top-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-top-right-font-kerning,
+      var(--vs-page--mbox-top-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-top-right-font-size,
+      var(--vs-page--mbox-top-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-top-right-font-stretch,
+      var(--vs-page--mbox-top-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-top-right-font-style,
+      var(--vs-page--mbox-top-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-top-right-font-variant,
+      var(--vs-page--mbox-top-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-top-right-font-variation-settings,
+      var(
+        --vs-page--mbox-top-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-top-right-font-weight,
+      var(--vs-page--mbox-top-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-top-right-size-inline,
+      var(--vs-page--mbox-top-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-top-right-letter-spacing,
+      var(
+        --vs-page--mbox-top-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-top-right-line-height,
+      var(--vs-page--mbox-top-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-top-right-text-spacing,
+      var(--vs-page--mbox-top-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-top-right-text-transform,
+      var(
+        --vs-page--mbox-top-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-top-right-vertical-align,
+      var(
+        --vs-page--mbox-top-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-top-right-visibility,
+      var(--vs-page--mbox-top-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-top-right-writing-mode,
+      var(--vs-page--mbox-top-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @top-right-corner {
+    border-bottom-color: var(
+      --vs-page--mbox-top-right-corner-border-color-bottom,
+      var(--vs-page--mbox-top-border-color-bottom)
+    );
+    border-bottom-style: var(
+      --vs-page--mbox-top-right-corner-border-style-bottom,
+      var(--vs-page--mbox-top-border-style-bottom, solid)
+    );
+    border-bottom-width: var(
+      --vs-page--mbox-top-right-corner-border-width-bottom,
+      var(--vs-page--mbox-top-border-width-bottom, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-top-right-corner-margin-bottom,
+      var(--vs-page--mbox-top-margin-bottom)
+    );
+    margin-top: var(
+      --vs-page--mbox-top-right-corner-margin-top,
+      var(--vs-page--mbox-top-margin-top, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-bottom: var(
+      --vs-page--mbox-top-right-corner-padding-bottom,
+      var(--vs-page--mbox-top-padding-bottom)
+    );
+    padding-top: var(
+      --vs-page--mbox-top-right-corner-padding-top,
+      var(--vs-page--mbox-top-padding-top, var(--vs-page--bleed))
+    );
+    border-left-color: var(
+      --vs-page--mbox-top-right-corner-border-color-left,
+      var(--vs-page--mbox-right-border-color-left)
+    );
+    border-left-style: var(
+      --vs-page--mbox-top-right-corner-border-style-left,
+      var(--vs-page--mbox-right-border-style-left, solid)
+    );
+    border-left-width: var(
+      --vs-page--mbox-top-right-corner-border-width-left,
+      var(--vs-page--mbox-right-border-width-left, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-top-right-corner-margin-left,
+      var(--vs-page--mbox-right-margin-left)
+    );
+    margin-right: var(
+      --vs-page--mbox-top-right-corner-margin-right,
+      var(--vs-page--mbox-right-margin-right, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-left: var(
+      --vs-page--mbox-top-right-corner-padding-left,
+      var(--vs-page--mbox-right-padding-left)
+    );
+    padding-right: var(
+      --vs-page--mbox-top-right-corner-padding-right,
+      var(--vs-page--mbox-right-padding-right, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-top-right-corner-background-color,
+      var(
+        --vs-page--mbox-top-background-color,
+        var(
+          --vs-page--mbox-right-background-color,
+          var(--vs-page--mbox-background-color)
+        )
+      )
+    );
+    color: var(
+      --vs-page--mbox-top-right-corner-text-color,
+      var(
+        --vs-page--mbox-top-text-color,
+        var(--vs-page--mbox-right-text-color, var(--vs-page--mbox-text-color))
+      )
+    );
+    font-family: var(
+      --vs-page--mbox-top-right-corner-font-family,
+      var(
+        --vs-page--mbox-top-font-family,
+        var(--vs-page--mbox-right-font-family, var(--vs-page--mbox-font-family))
+      )
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-top-right-corner-font-feature-settings,
+      var(
+        --vs-page--mbox-top-font-feature-settings,
+        var(
+          --vs-page--mbox-right-font-feature-settings,
+          var(--vs-page--mbox-font-feature-settings)
+        )
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-top-right-corner-font-kerning,
+      var(
+        --vs-page--mbox-top-font-kerning,
+        var(
+          --vs-page--mbox-right-font-kerning,
+          var(--vs-page--mbox-font-kerning)
+        )
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-top-right-corner-font-size,
+      var(
+        --vs-page--mbox-top-font-size,
+        var(--vs-page--mbox-right-font-size, var(--vs-page--mbox-font-size))
+      )
+    );
+    font-stretch: var(
+      --vs-page--mbox-top-right-corner-font-stretch,
+      var(
+        --vs-page--mbox-top-font-stretch,
+        var(
+          --vs-page--mbox-right-font-stretch,
+          var(--vs-page--mbox-font-stretch)
+        )
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-top-right-corner-font-style,
+      var(
+        --vs-page--mbox-top-font-style,
+        var(--vs-page--mbox-right-font-style, var(--vs-page--mbox-font-style))
+      )
+    );
+    font-variant: var(
+      --vs-page--mbox-top-right-corner-font-variant,
+      var(
+        --vs-page--mbox-top-font-variant,
+        var(
+          --vs-page--mbox-right-font-variant,
+          var(--vs-page--mbox-font-variant)
+        )
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-top-right-corner-font-variation-settings,
+      var(
+        --vs-page--mbox-top-font-variation-settings,
+        var(
+          --vs-page--mbox-right-font-variation-settings,
+          var(--vs-page--mbox-font-variation-settings)
+        )
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-top-right-corner-font-weight,
+      var(
+        --vs-page--mbox-top-font-weight,
+        var(--vs-page--mbox-right-font-weight, var(--vs-page--mbox-font-weight))
+      )
+    );
+    inline-size: var(
+      --vs-page--mbox-top-right-corner-size-inline,
+      var(
+        --vs-page--mbox-top-size-inline,
+        var(--vs-page--mbox-right-size-inline, var(--vs-page--mbox-size-inline))
+      )
+    );
+    letter-spacing: var(
+      --vs-page--mbox-top-right-corner-letter-spacing,
+      var(
+        --vs-page--mbox-top-letter-spacing,
+        var(
+          --vs-page--mbox-right-letter-spacing,
+          var(--vs-page--mbox-letter-spacing)
+        )
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-top-right-corner-line-height,
+      var(
+        --vs-page--mbox-top-line-height,
+        var(--vs-page--mbox-right-line-height, var(--vs-page--mbox-line-height))
+      )
+    );
+    text-spacing: var(
+      --vs-page--mbox-top-right-corner-text-spacing,
+      var(
+        --vs-page--mbox-top-text-spacing,
+        var(
+          --vs-page--mbox-right-text-spacing,
+          var(--vs-page--mbox-text-spacing)
+        )
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-top-right-corner-text-transform,
+      var(
+        --vs-page--mbox-top-text-transform,
+        var(
+          --vs-page--mbox-right-text-transform,
+          var(--vs-page--mbox-text-transform)
+        )
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-top-right-corner-vertical-align,
+      var(
+        --vs-page--mbox-top-vertical-align,
+        var(
+          --vs-page--mbox-right-vertical-align,
+          var(--vs-page--mbox-vertical-align, middle)
+        )
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-top-right-corner-visibility,
+      var(
+        --vs-page--mbox-top-visibility,
+        var(--vs-page--mbox-right-visibility, var(--vs-page--mbox-visibility))
+      )
+    );
+    writing-mode: var(
+      --vs-page--mbox-top-right-corner-writing-mode,
+      var(
+        --vs-page--mbox-top-writing-mode,
+        var(
+          --vs-page--mbox-right-writing-mode,
+          var(--vs-page--mbox-writing-mode)
+        )
+      )
+    );
+  }
+
+  @left-top {
+    margin-bottom: var(--vs-page--mbox-left-top-margin-bottom);
+    padding-bottom: var(--vs-page--mbox-left-top-padding-bottom);
+    margin-top: var(
+      --vs-page--mbox-left-top-margin-top,
+      var(--vs-page--mbox-top-inner-margin-top)
+    );
+    padding-top: var(
+      --vs-page--mbox-left-top-padding-top,
+      var(--vs-page--mbox-top-inner-padding-top)
+    );
+    border-right-color: var(
+      --vs-page--mbox-left-top-border-color-right,
+      var(--vs-page--mbox-left-border-color-right)
+    );
+    border-right-style: var(
+      --vs-page--mbox-left-top-border-style-right,
+      var(--vs-page--mbox-left-border-style-right, solid)
+    );
+    border-right-width: var(
+      --vs-page--mbox-left-top-border-width-right,
+      var(--vs-page--mbox-left-border-width-right, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-left-top-margin-left,
+      var(--vs-page--mbox-left-margin-left, calc(var(--vs-page--bleed) * -1))
+    );
+    margin-right: var(
+      --vs-page--mbox-left-top-margin-right,
+      var(--vs-page--mbox-left-margin-right)
+    );
+    padding-left: var(
+      --vs-page--mbox-left-top-padding-left,
+      var(--vs-page--mbox-left-padding-left, var(--vs-page--bleed))
+    );
+    padding-right: var(
+      --vs-page--mbox-left-top-padding-right,
+      var(--vs-page--mbox-left-padding-right)
+    );
+    background-color: var(
+      --vs-page--mbox-left-top-background-color,
+      var(
+        --vs-page--mbox-left-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-left-top-text-color,
+      var(--vs-page--mbox-left-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-left-top-font-family,
+      var(--vs-page--mbox-left-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-left-top-font-feature-settings,
+      var(
+        --vs-page--mbox-left-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-left-top-font-kerning,
+      var(--vs-page--mbox-left-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-left-top-font-size,
+      var(--vs-page--mbox-left-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-left-top-font-stretch,
+      var(--vs-page--mbox-left-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-left-top-font-style,
+      var(--vs-page--mbox-left-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-left-top-font-variant,
+      var(--vs-page--mbox-left-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-left-top-font-variation-settings,
+      var(
+        --vs-page--mbox-left-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-left-top-font-weight,
+      var(--vs-page--mbox-left-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-left-top-size-inline,
+      var(--vs-page--mbox-left-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-left-top-letter-spacing,
+      var(
+        --vs-page--mbox-left-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-left-top-line-height,
+      var(--vs-page--mbox-left-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-left-top-text-spacing,
+      var(--vs-page--mbox-left-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-left-top-text-transform,
+      var(
+        --vs-page--mbox-left-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-left-top-vertical-align,
+      var(
+        --vs-page--mbox-left-vertical-align,
+        var(--vs-page--mbox-vertical-align, top)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-left-top-visibility,
+      var(--vs-page--mbox-left-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-left-top-writing-mode,
+      var(--vs-page--mbox-left-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @left-middle {
+    margin-top: var(--vs-page--mbox-left-middle-margin-top);
+    margin-bottom: var(--vs-page--mbox-left-middle-margin-bottom);
+    padding-top: var(--vs-page--mbox-left-middle-padding-top);
+    padding-bottom: var(--vs-page--mbox-left-middle-padding-bottom);
+    border-right-color: var(
+      --vs-page--mbox-left-middle-border-color-right,
+      var(--vs-page--mbox-left-border-color-right)
+    );
+    border-right-style: var(
+      --vs-page--mbox-left-middle-border-style-right,
+      var(--vs-page--mbox-left-border-style-right, solid)
+    );
+    border-right-width: var(
+      --vs-page--mbox-left-middle-border-width-right,
+      var(--vs-page--mbox-left-border-width-right, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-left-middle-margin-left,
+      var(--vs-page--mbox-left-margin-left, calc(var(--vs-page--bleed) * -1))
+    );
+    margin-right: var(
+      --vs-page--mbox-left-middle-margin-right,
+      var(--vs-page--mbox-left-margin-right)
+    );
+    padding-left: var(
+      --vs-page--mbox-left-middle-padding-left,
+      var(--vs-page--mbox-left-padding-left, var(--vs-page--bleed))
+    );
+    padding-right: var(
+      --vs-page--mbox-left-middle-padding-right,
+      var(--vs-page--mbox-left-padding-right)
+    );
+    background-color: var(
+      --vs-page--mbox-left-middle-background-color,
+      var(
+        --vs-page--mbox-left-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-left-middle-text-color,
+      var(--vs-page--mbox-left-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-left-middle-font-family,
+      var(--vs-page--mbox-left-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-left-middle-font-feature-settings,
+      var(
+        --vs-page--mbox-left-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-left-middle-font-kerning,
+      var(--vs-page--mbox-left-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-left-middle-font-size,
+      var(--vs-page--mbox-left-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-left-middle-font-stretch,
+      var(--vs-page--mbox-left-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-left-middle-font-style,
+      var(--vs-page--mbox-left-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-left-middle-font-variant,
+      var(--vs-page--mbox-left-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-left-middle-font-variation-settings,
+      var(
+        --vs-page--mbox-left-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-left-middle-font-weight,
+      var(--vs-page--mbox-left-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-left-middle-size-inline,
+      var(--vs-page--mbox-left-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-left-middle-letter-spacing,
+      var(
+        --vs-page--mbox-left-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-left-middle-line-height,
+      var(--vs-page--mbox-left-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-left-middle-text-spacing,
+      var(--vs-page--mbox-left-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-left-middle-text-transform,
+      var(
+        --vs-page--mbox-left-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-left-middle-vertical-align,
+      var(
+        --vs-page--mbox-left-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-left-middle-visibility,
+      var(--vs-page--mbox-left-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-left-middle-writing-mode,
+      var(--vs-page--mbox-left-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @left-bottom {
+    margin-top: var(--vs-page--mbox-left-bottom-margin-top);
+    padding-top: var(--vs-page--mbox-left-bottom-padding-top);
+    margin-bottom: var(
+      --vs-page--mbox-left-bottom-margin-bottom,
+      var(--vs-page--mbox-bottom-inner-margin-bottom)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-left-bottom-padding-bottom,
+      var(--vs-page--mbox-bottom-inner-padding-bottom)
+    );
+    border-right-color: var(
+      --vs-page--mbox-left-bottom-border-color-right,
+      var(--vs-page--mbox-left-border-color-right)
+    );
+    border-right-style: var(
+      --vs-page--mbox-left-bottom-border-style-right,
+      var(--vs-page--mbox-left-border-style-right, solid)
+    );
+    border-right-width: var(
+      --vs-page--mbox-left-bottom-border-width-right,
+      var(--vs-page--mbox-left-border-width-right, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-left-bottom-margin-left,
+      var(--vs-page--mbox-left-margin-left, calc(var(--vs-page--bleed) * -1))
+    );
+    margin-right: var(
+      --vs-page--mbox-left-bottom-margin-right,
+      var(--vs-page--mbox-left-margin-right)
+    );
+    padding-left: var(
+      --vs-page--mbox-left-bottom-padding-left,
+      var(--vs-page--mbox-left-padding-left, var(--vs-page--bleed))
+    );
+    padding-right: var(
+      --vs-page--mbox-left-bottom-padding-right,
+      var(--vs-page--mbox-left-padding-right)
+    );
+    background-color: var(
+      --vs-page--mbox-left-bottom-background-color,
+      var(
+        --vs-page--mbox-left-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-left-bottom-text-color,
+      var(--vs-page--mbox-left-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-left-bottom-font-family,
+      var(--vs-page--mbox-left-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-left-bottom-font-feature-settings,
+      var(
+        --vs-page--mbox-left-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-left-bottom-font-kerning,
+      var(--vs-page--mbox-left-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-left-bottom-font-size,
+      var(--vs-page--mbox-left-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-left-bottom-font-stretch,
+      var(--vs-page--mbox-left-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-left-bottom-font-style,
+      var(--vs-page--mbox-left-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-left-bottom-font-variant,
+      var(--vs-page--mbox-left-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-left-bottom-font-variation-settings,
+      var(
+        --vs-page--mbox-left-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-left-bottom-font-weight,
+      var(--vs-page--mbox-left-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-left-bottom-size-inline,
+      var(--vs-page--mbox-left-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-left-bottom-letter-spacing,
+      var(
+        --vs-page--mbox-left-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-left-bottom-line-height,
+      var(--vs-page--mbox-left-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-left-bottom-text-spacing,
+      var(--vs-page--mbox-left-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-left-bottom-text-transform,
+      var(
+        --vs-page--mbox-left-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-left-bottom-vertical-align,
+      var(
+        --vs-page--mbox-left-vertical-align,
+        var(--vs-page--mbox-vertical-align, bottom)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-left-bottom-visibility,
+      var(--vs-page--mbox-left-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-left-bottom-writing-mode,
+      var(--vs-page--mbox-left-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @right-top {
+    margin-bottom: var(--vs-page--mbox-right-top-margin-bottom);
+    padding-bottom: var(--vs-page--mbox-right-top-padding-bottom);
+    margin-top: var(
+      --vs-page--mbox-right-top-margin-top,
+      var(--vs-page--mbox-top-inner-margin-top)
+    );
+    padding-top: var(
+      --vs-page--mbox-right-top-padding-top,
+      var(--vs-page--mbox-top-inner-padding-top)
+    );
+    border-left-color: var(
+      --vs-page--mbox-right-top-border-color-left,
+      var(--vs-page--mbox-right-border-color-left)
+    );
+    border-left-style: var(
+      --vs-page--mbox-right-top-border-style-left,
+      var(--vs-page--mbox-right-border-style-left, solid)
+    );
+    border-left-width: var(
+      --vs-page--mbox-right-top-border-width-left,
+      var(--vs-page--mbox-right-border-width-left, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-right-top-margin-left,
+      var(--vs-page--mbox-right-margin-left)
+    );
+    margin-right: var(
+      --vs-page--mbox-right-top-margin-right,
+      var(--vs-page--mbox-right-margin-right, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-left: var(
+      --vs-page--mbox-right-top-padding-left,
+      var(--vs-page--mbox-right-padding-left)
+    );
+    padding-right: var(
+      --vs-page--mbox-right-top-padding-right,
+      var(--vs-page--mbox-right-padding-right, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-right-top-background-color,
+      var(
+        --vs-page--mbox-right-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-right-top-text-color,
+      var(--vs-page--mbox-right-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-right-top-font-family,
+      var(--vs-page--mbox-right-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-right-top-font-feature-settings,
+      var(
+        --vs-page--mbox-right-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-right-top-font-kerning,
+      var(--vs-page--mbox-right-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-right-top-font-size,
+      var(--vs-page--mbox-right-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-right-top-font-stretch,
+      var(--vs-page--mbox-right-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-right-top-font-style,
+      var(--vs-page--mbox-right-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-right-top-font-variant,
+      var(--vs-page--mbox-right-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-right-top-font-variation-settings,
+      var(
+        --vs-page--mbox-right-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-right-top-font-weight,
+      var(--vs-page--mbox-right-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-right-top-size-inline,
+      var(--vs-page--mbox-right-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-right-top-letter-spacing,
+      var(
+        --vs-page--mbox-right-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-right-top-line-height,
+      var(--vs-page--mbox-right-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-right-top-text-spacing,
+      var(--vs-page--mbox-right-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-right-top-text-transform,
+      var(
+        --vs-page--mbox-right-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-right-top-vertical-align,
+      var(
+        --vs-page--mbox-right-vertical-align,
+        var(--vs-page--mbox-vertical-align, top)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-right-top-visibility,
+      var(--vs-page--mbox-right-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-right-top-writing-mode,
+      var(--vs-page--mbox-right-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @right-middle {
+    margin-top: var(--vs-page--mbox-right-middle-margin-top);
+    margin-bottom: var(--vs-page--mbox-right-middle-margin-bottom);
+    padding-top: var(--vs-page--mbox-right-middle-padding-top);
+    padding-bottom: var(--vs-page--mbox-right-middle-padding-bottom);
+    border-left-color: var(
+      --vs-page--mbox-right-middle-border-color-left,
+      var(--vs-page--mbox-right-border-color-left)
+    );
+    border-left-style: var(
+      --vs-page--mbox-right-middle-border-style-left,
+      var(--vs-page--mbox-right-border-style-left, solid)
+    );
+    border-left-width: var(
+      --vs-page--mbox-right-middle-border-width-left,
+      var(--vs-page--mbox-right-border-width-left, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-right-middle-margin-left,
+      var(--vs-page--mbox-right-margin-left)
+    );
+    margin-right: var(
+      --vs-page--mbox-right-middle-margin-right,
+      var(--vs-page--mbox-right-margin-right, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-left: var(
+      --vs-page--mbox-right-middle-padding-left,
+      var(--vs-page--mbox-right-padding-left)
+    );
+    padding-right: var(
+      --vs-page--mbox-right-middle-padding-right,
+      var(--vs-page--mbox-right-padding-right, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-right-middle-background-color,
+      var(
+        --vs-page--mbox-right-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-right-middle-text-color,
+      var(--vs-page--mbox-right-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-right-middle-font-family,
+      var(--vs-page--mbox-right-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-right-middle-font-feature-settings,
+      var(
+        --vs-page--mbox-right-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-right-middle-font-kerning,
+      var(--vs-page--mbox-right-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-right-middle-font-size,
+      var(--vs-page--mbox-right-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-right-middle-font-stretch,
+      var(--vs-page--mbox-right-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-right-middle-font-style,
+      var(--vs-page--mbox-right-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-right-middle-font-variant,
+      var(--vs-page--mbox-right-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-right-middle-font-variation-settings,
+      var(
+        --vs-page--mbox-right-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-right-middle-font-weight,
+      var(--vs-page--mbox-right-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-right-middle-size-inline,
+      var(--vs-page--mbox-right-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-right-middle-letter-spacing,
+      var(
+        --vs-page--mbox-right-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-right-middle-line-height,
+      var(--vs-page--mbox-right-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-right-middle-text-spacing,
+      var(--vs-page--mbox-right-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-right-middle-text-transform,
+      var(
+        --vs-page--mbox-right-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-right-middle-vertical-align,
+      var(
+        --vs-page--mbox-right-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-right-middle-visibility,
+      var(--vs-page--mbox-right-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-right-middle-writing-mode,
+      var(--vs-page--mbox-right-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @right-bottom {
+    margin-top: var(--vs-page--mbox-right-bottom-margin-top);
+    padding-top: var(--vs-page--mbox-right-bottom-padding-top);
+    margin-bottom: var(
+      --vs-page--mbox-right-bottom-margin-bottom,
+      var(--vs-page--mbox-bottom-inner-margin-bottom)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-right-bottom-padding-bottom,
+      var(--vs-page--mbox-bottom-inner-padding-bottom)
+    );
+    border-left-color: var(
+      --vs-page--mbox-right-bottom-border-color-left,
+      var(--vs-page--mbox-right-border-color-left)
+    );
+    border-left-style: var(
+      --vs-page--mbox-right-bottom-border-style-left,
+      var(--vs-page--mbox-right-border-style-left, solid)
+    );
+    border-left-width: var(
+      --vs-page--mbox-right-bottom-border-width-left,
+      var(--vs-page--mbox-right-border-width-left, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-right-bottom-margin-left,
+      var(--vs-page--mbox-right-margin-left)
+    );
+    margin-right: var(
+      --vs-page--mbox-right-bottom-margin-right,
+      var(--vs-page--mbox-right-margin-right, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-left: var(
+      --vs-page--mbox-right-bottom-padding-left,
+      var(--vs-page--mbox-right-padding-left)
+    );
+    padding-right: var(
+      --vs-page--mbox-right-bottom-padding-right,
+      var(--vs-page--mbox-right-padding-right, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-right-bottom-background-color,
+      var(
+        --vs-page--mbox-right-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-right-bottom-text-color,
+      var(--vs-page--mbox-right-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-right-bottom-font-family,
+      var(--vs-page--mbox-right-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-right-bottom-font-feature-settings,
+      var(
+        --vs-page--mbox-right-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-right-bottom-font-kerning,
+      var(--vs-page--mbox-right-font-kerning, var(--vs-page--mbox-font-kerning))
+    );
+    font-size: var(
+      --vs-page--mbox-right-bottom-font-size,
+      var(--vs-page--mbox-right-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-right-bottom-font-stretch,
+      var(--vs-page--mbox-right-font-stretch, var(--vs-page--mbox-font-stretch))
+    );
+    font-style: var(
+      --vs-page--mbox-right-bottom-font-style,
+      var(--vs-page--mbox-right-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-right-bottom-font-variant,
+      var(--vs-page--mbox-right-font-variant, var(--vs-page--mbox-font-variant))
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-right-bottom-font-variation-settings,
+      var(
+        --vs-page--mbox-right-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-right-bottom-font-weight,
+      var(--vs-page--mbox-right-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-right-bottom-size-inline,
+      var(--vs-page--mbox-right-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-right-bottom-letter-spacing,
+      var(
+        --vs-page--mbox-right-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-right-bottom-line-height,
+      var(--vs-page--mbox-right-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-right-bottom-text-spacing,
+      var(--vs-page--mbox-right-text-spacing, var(--vs-page--mbox-text-spacing))
+    );
+    text-transform: var(
+      --vs-page--mbox-right-bottom-text-transform,
+      var(
+        --vs-page--mbox-right-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-right-bottom-vertical-align,
+      var(
+        --vs-page--mbox-right-vertical-align,
+        var(--vs-page--mbox-vertical-align, bottom)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-right-bottom-visibility,
+      var(--vs-page--mbox-right-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-right-bottom-writing-mode,
+      var(--vs-page--mbox-right-writing-mode, var(--vs-page--mbox-writing-mode))
+    );
+  }
+
+  @bottom-left-corner {
+    border-top-color: var(
+      --vs-page--mbox-bottom-left-corner-border-color-top,
+      var(--vs-page--mbox-bottom-border-color-top)
+    );
+    border-top-style: var(
+      --vs-page--mbox-bottom-left-corner-border-style-top,
+      var(--vs-page--mbox-bottom-border-style-top, solid)
+    );
+    border-top-width: var(
+      --vs-page--mbox-bottom-left-corner-border-width-top,
+      var(--vs-page--mbox-bottom-border-width-top, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-bottom-left-corner-margin-bottom,
+      var(
+        --vs-page--mbox-bottom-margin-bottom,
+        calc(var(--vs-page--bleed) * -1)
+      )
+    );
+    margin-top: var(
+      --vs-page--mbox-bottom-left-corner-margin-top,
+      var(--vs-page--mbox-bottom-margin-top)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-bottom-left-corner-padding-bottom,
+      var(--vs-page--mbox-bottom-padding-bottom, var(--vs-page--bleed))
+    );
+    padding-top: var(
+      --vs-page--mbox-bottom-left-corner-padding-top,
+      var(--vs-page--mbox-bottom-padding-top)
+    );
+    border-right-color: var(
+      --vs-page--mbox-bottom-left-corner-border-color-right,
+      var(--vs-page--mbox-left-border-color-right)
+    );
+    border-right-style: var(
+      --vs-page--mbox-bottom-left-corner-border-style-right,
+      var(--vs-page--mbox-left-border-style-right, solid)
+    );
+    border-right-width: var(
+      --vs-page--mbox-bottom-left-corner-border-width-right,
+      var(--vs-page--mbox-left-border-width-right, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-bottom-left-corner-margin-left,
+      var(--vs-page--mbox-left-margin-left, calc(var(--vs-page--bleed) * -1))
+    );
+    margin-right: var(
+      --vs-page--mbox-bottom-left-corner-margin-right,
+      var(--vs-page--mbox-left-margin-right)
+    );
+    padding-left: var(
+      --vs-page--mbox-bottom-left-corner-padding-left,
+      var(--vs-page--mbox-left-padding-left, var(--vs-page--bleed))
+    );
+    padding-right: var(
+      --vs-page--mbox-bottom-left-corner-padding-right,
+      var(--vs-page--mbox-left-padding-right)
+    );
+    background-color: var(
+      --vs-page--mbox-bottom-left-corner-background-color,
+      var(
+        --vs-page--mbox-bottom-background-color,
+        var(
+          --vs-page--mbox-left-background-color,
+          var(--vs-page--mbox-background-color)
+        )
+      )
+    );
+    color: var(
+      --vs-page--mbox-bottom-left-corner-text-color,
+      var(
+        --vs-page--mbox-bottom-text-color,
+        var(--vs-page--mbox-left-text-color, var(--vs-page--mbox-text-color))
+      )
+    );
+    font-family: var(
+      --vs-page--mbox-bottom-left-corner-font-family,
+      var(
+        --vs-page--mbox-bottom-font-family,
+        var(--vs-page--mbox-left-font-family, var(--vs-page--mbox-font-family))
+      )
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-bottom-left-corner-font-feature-settings,
+      var(
+        --vs-page--mbox-bottom-font-feature-settings,
+        var(
+          --vs-page--mbox-left-font-feature-settings,
+          var(--vs-page--mbox-font-feature-settings)
+        )
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-bottom-left-corner-font-kerning,
+      var(
+        --vs-page--mbox-bottom-font-kerning,
+        var(
+          --vs-page--mbox-left-font-kerning,
+          var(--vs-page--mbox-font-kerning)
+        )
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-bottom-left-corner-font-size,
+      var(
+        --vs-page--mbox-bottom-font-size,
+        var(--vs-page--mbox-left-font-size, var(--vs-page--mbox-font-size))
+      )
+    );
+    font-stretch: var(
+      --vs-page--mbox-bottom-left-corner-font-stretch,
+      var(
+        --vs-page--mbox-bottom-font-stretch,
+        var(
+          --vs-page--mbox-left-font-stretch,
+          var(--vs-page--mbox-font-stretch)
+        )
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-bottom-left-corner-font-style,
+      var(
+        --vs-page--mbox-bottom-font-style,
+        var(--vs-page--mbox-left-font-style, var(--vs-page--mbox-font-style))
+      )
+    );
+    font-variant: var(
+      --vs-page--mbox-bottom-left-corner-font-variant,
+      var(
+        --vs-page--mbox-bottom-font-variant,
+        var(
+          --vs-page--mbox-left-font-variant,
+          var(--vs-page--mbox-font-variant)
+        )
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-bottom-left-corner-font-variation-settings,
+      var(
+        --vs-page--mbox-bottom-font-variation-settings,
+        var(
+          --vs-page--mbox-left-font-variation-settings,
+          var(--vs-page--mbox-font-variation-settings)
+        )
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-bottom-left-corner-font-weight,
+      var(
+        --vs-page--mbox-bottom-font-weight,
+        var(--vs-page--mbox-left-font-weight, var(--vs-page--mbox-font-weight))
+      )
+    );
+    inline-size: var(
+      --vs-page--mbox-bottom-left-corner-size-inline,
+      var(
+        --vs-page--mbox-bottom-size-inline,
+        var(--vs-page--mbox-left-size-inline, var(--vs-page--mbox-size-inline))
+      )
+    );
+    letter-spacing: var(
+      --vs-page--mbox-bottom-left-corner-letter-spacing,
+      var(
+        --vs-page--mbox-bottom-letter-spacing,
+        var(
+          --vs-page--mbox-left-letter-spacing,
+          var(--vs-page--mbox-letter-spacing)
+        )
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-bottom-left-corner-line-height,
+      var(
+        --vs-page--mbox-bottom-line-height,
+        var(--vs-page--mbox-left-line-height, var(--vs-page--mbox-line-height))
+      )
+    );
+    text-spacing: var(
+      --vs-page--mbox-bottom-left-corner-text-spacing,
+      var(
+        --vs-page--mbox-bottom-text-spacing,
+        var(
+          --vs-page--mbox-left-text-spacing,
+          var(--vs-page--mbox-text-spacing)
+        )
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-bottom-left-corner-text-transform,
+      var(
+        --vs-page--mbox-bottom-text-transform,
+        var(
+          --vs-page--mbox-left-text-transform,
+          var(--vs-page--mbox-text-transform)
+        )
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-bottom-left-corner-vertical-align,
+      var(
+        --vs-page--mbox-bottom-vertical-align,
+        var(
+          --vs-page--mbox-left-vertical-align,
+          var(--vs-page--mbox-vertical-align, middle)
+        )
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-bottom-left-corner-visibility,
+      var(
+        --vs-page--mbox-bottom-visibility,
+        var(--vs-page--mbox-left-visibility, var(--vs-page--mbox-visibility))
+      )
+    );
+    writing-mode: var(
+      --vs-page--mbox-bottom-left-corner-writing-mode,
+      var(
+        --vs-page--mbox-bottom-writing-mode,
+        var(
+          --vs-page--mbox-left-writing-mode,
+          var(--vs-page--mbox-writing-mode)
+        )
+      )
+    );
+  }
+
+  @bottom-left {
+    margin-right: var(--vs-page--mbox-bottom-left-margin-right);
+    padding-right: var(--vs-page--mbox-bottom-left-padding-right);
+    margin-left: var(
+      --vs-page--mbox-bottom-left-margin-left,
+      var(--vs-page--mbox-left-inner-margin-left)
+    );
+    padding-left: var(
+      --vs-page--mbox-bottom-left-padding-left,
+      var(--vs-page--mbox-left-inner-padding-left)
+    );
+    border-top-color: var(
+      --vs-page--mbox-bottom-left-border-color-top,
+      var(--vs-page--mbox-bottom-border-color-top)
+    );
+    border-top-style: var(
+      --vs-page--mbox-bottom-left-border-style-top,
+      var(--vs-page--mbox-bottom-border-style-top, solid)
+    );
+    border-top-width: var(
+      --vs-page--mbox-bottom-left-border-width-top,
+      var(--vs-page--mbox-bottom-border-width-top, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-bottom-left-margin-bottom,
+      var(
+        --vs-page--mbox-bottom-margin-bottom,
+        calc(var(--vs-page--bleed) * -1)
+      )
+    );
+    margin-top: var(
+      --vs-page--mbox-bottom-left-margin-top,
+      var(--vs-page--mbox-bottom-margin-top)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-bottom-left-padding-bottom,
+      var(--vs-page--mbox-bottom-padding-bottom, var(--vs-page--bleed))
+    );
+    padding-top: var(
+      --vs-page--mbox-bottom-left-padding-top,
+      var(--vs-page--mbox-bottom-padding-top)
+    );
+    background-color: var(
+      --vs-page--mbox-bottom-left-background-color,
+      var(
+        --vs-page--mbox-bottom-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-bottom-left-text-color,
+      var(--vs-page--mbox-bottom-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-bottom-left-font-family,
+      var(--vs-page--mbox-bottom-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-bottom-left-font-feature-settings,
+      var(
+        --vs-page--mbox-bottom-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-bottom-left-font-kerning,
+      var(
+        --vs-page--mbox-bottom-font-kerning,
+        var(--vs-page--mbox-font-kerning)
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-bottom-left-font-size,
+      var(--vs-page--mbox-bottom-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-bottom-left-font-stretch,
+      var(
+        --vs-page--mbox-bottom-font-stretch,
+        var(--vs-page--mbox-font-stretch)
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-bottom-left-font-style,
+      var(--vs-page--mbox-bottom-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-bottom-left-font-variant,
+      var(
+        --vs-page--mbox-bottom-font-variant,
+        var(--vs-page--mbox-font-variant)
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-bottom-left-font-variation-settings,
+      var(
+        --vs-page--mbox-bottom-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-bottom-left-font-weight,
+      var(--vs-page--mbox-bottom-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-bottom-left-size-inline,
+      var(--vs-page--mbox-bottom-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-bottom-left-letter-spacing,
+      var(
+        --vs-page--mbox-bottom-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-bottom-left-line-height,
+      var(--vs-page--mbox-bottom-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-bottom-left-text-spacing,
+      var(
+        --vs-page--mbox-bottom-text-spacing,
+        var(--vs-page--mbox-text-spacing)
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-bottom-left-text-transform,
+      var(
+        --vs-page--mbox-bottom-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-bottom-left-vertical-align,
+      var(
+        --vs-page--mbox-bottom-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-bottom-left-visibility,
+      var(--vs-page--mbox-bottom-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-bottom-left-writing-mode,
+      var(
+        --vs-page--mbox-bottom-writing-mode,
+        var(--vs-page--mbox-writing-mode)
+      )
+    );
+  }
+
+  @bottom-center {
+    content: var(--vs-page--mbox-bottom-center-content, '');
+    margin-left: var(--vs-page--mbox-bottom-center-margin-left);
+    margin-right: var(--vs-page--mbox-bottom-center-margin-right);
+    padding-left: var(--vs-page--mbox-bottom-center-padding-left);
+    padding-right: var(--vs-page--mbox-bottom-center-padding-right);
+    border-top-color: var(
+      --vs-page--mbox-bottom-center-border-color-top,
+      var(--vs-page--mbox-bottom-border-color-top)
+    );
+    border-top-style: var(
+      --vs-page--mbox-bottom-center-border-style-top,
+      var(--vs-page--mbox-bottom-border-style-top, solid)
+    );
+    border-top-width: var(
+      --vs-page--mbox-bottom-center-border-width-top,
+      var(--vs-page--mbox-bottom-border-width-top, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-bottom-center-margin-bottom,
+      var(
+        --vs-page--mbox-bottom-margin-bottom,
+        calc(var(--vs-page--bleed) * -1)
+      )
+    );
+    margin-top: var(
+      --vs-page--mbox-bottom-center-margin-top,
+      var(--vs-page--mbox-bottom-margin-top)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-bottom-center-padding-bottom,
+      var(--vs-page--mbox-bottom-padding-bottom, var(--vs-page--bleed))
+    );
+    padding-top: var(
+      --vs-page--mbox-bottom-center-padding-top,
+      var(--vs-page--mbox-bottom-padding-top)
+    );
+    background-color: var(
+      --vs-page--mbox-bottom-center-background-color,
+      var(
+        --vs-page--mbox-bottom-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-bottom-center-text-color,
+      var(--vs-page--mbox-bottom-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-bottom-center-font-family,
+      var(--vs-page--mbox-bottom-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-bottom-center-font-feature-settings,
+      var(
+        --vs-page--mbox-bottom-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-bottom-center-font-kerning,
+      var(
+        --vs-page--mbox-bottom-font-kerning,
+        var(--vs-page--mbox-font-kerning)
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-bottom-center-font-size,
+      var(--vs-page--mbox-bottom-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-bottom-center-font-stretch,
+      var(
+        --vs-page--mbox-bottom-font-stretch,
+        var(--vs-page--mbox-font-stretch)
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-bottom-center-font-style,
+      var(--vs-page--mbox-bottom-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-bottom-center-font-variant,
+      var(
+        --vs-page--mbox-bottom-font-variant,
+        var(--vs-page--mbox-font-variant)
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-bottom-center-font-variation-settings,
+      var(
+        --vs-page--mbox-bottom-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-bottom-center-font-weight,
+      var(--vs-page--mbox-bottom-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-bottom-center-size-inline,
+      var(--vs-page--mbox-bottom-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-bottom-center-letter-spacing,
+      var(
+        --vs-page--mbox-bottom-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-bottom-center-line-height,
+      var(--vs-page--mbox-bottom-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-bottom-center-text-spacing,
+      var(
+        --vs-page--mbox-bottom-text-spacing,
+        var(--vs-page--mbox-text-spacing)
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-bottom-center-text-transform,
+      var(
+        --vs-page--mbox-bottom-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-bottom-center-vertical-align,
+      var(
+        --vs-page--mbox-bottom-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-bottom-center-visibility,
+      var(--vs-page--mbox-bottom-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-bottom-center-writing-mode,
+      var(
+        --vs-page--mbox-bottom-writing-mode,
+        var(--vs-page--mbox-writing-mode)
+      )
+    );
+  }
+
+  @bottom-right {
+    margin-left: var(--vs-page--mbox-bottom-right-margin-left);
+    padding-left: var(--vs-page--mbox-bottom-right-padding-left);
+    margin-right: var(
+      --vs-page--mbox-bottom-right-margin-right,
+      var(--vs-page--mbox-right-inner-margin-right)
+    );
+    padding-right: var(
+      --vs-page--mbox-bottom-right-padding-right,
+      var(--vs-page--mbox-right-inner-padding-right)
+    );
+    border-top-color: var(
+      --vs-page--mbox-bottom-right-border-color-top,
+      var(--vs-page--mbox-bottom-border-color-top)
+    );
+    border-top-style: var(
+      --vs-page--mbox-bottom-right-border-style-top,
+      var(--vs-page--mbox-bottom-border-style-top, solid)
+    );
+    border-top-width: var(
+      --vs-page--mbox-bottom-right-border-width-top,
+      var(--vs-page--mbox-bottom-border-width-top, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-bottom-right-margin-bottom,
+      var(
+        --vs-page--mbox-bottom-margin-bottom,
+        calc(var(--vs-page--bleed) * -1)
+      )
+    );
+    margin-top: var(
+      --vs-page--mbox-bottom-right-margin-top,
+      var(--vs-page--mbox-bottom-margin-top)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-bottom-right-padding-bottom,
+      var(--vs-page--mbox-bottom-padding-bottom, var(--vs-page--bleed))
+    );
+    padding-top: var(
+      --vs-page--mbox-bottom-right-padding-top,
+      var(--vs-page--mbox-bottom-padding-top)
+    );
+    background-color: var(
+      --vs-page--mbox-bottom-right-background-color,
+      var(
+        --vs-page--mbox-bottom-background-color,
+        var(--vs-page--mbox-background-color)
+      )
+    );
+    color: var(
+      --vs-page--mbox-bottom-right-text-color,
+      var(--vs-page--mbox-bottom-text-color, var(--vs-page--mbox-text-color))
+    );
+    font-family: var(
+      --vs-page--mbox-bottom-right-font-family,
+      var(--vs-page--mbox-bottom-font-family, var(--vs-page--mbox-font-family))
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-bottom-right-font-feature-settings,
+      var(
+        --vs-page--mbox-bottom-font-feature-settings,
+        var(--vs-page--mbox-font-feature-settings)
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-bottom-right-font-kerning,
+      var(
+        --vs-page--mbox-bottom-font-kerning,
+        var(--vs-page--mbox-font-kerning)
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-bottom-right-font-size,
+      var(--vs-page--mbox-bottom-font-size, var(--vs-page--mbox-font-size))
+    );
+    font-stretch: var(
+      --vs-page--mbox-bottom-right-font-stretch,
+      var(
+        --vs-page--mbox-bottom-font-stretch,
+        var(--vs-page--mbox-font-stretch)
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-bottom-right-font-style,
+      var(--vs-page--mbox-bottom-font-style, var(--vs-page--mbox-font-style))
+    );
+    font-variant: var(
+      --vs-page--mbox-bottom-right-font-variant,
+      var(
+        --vs-page--mbox-bottom-font-variant,
+        var(--vs-page--mbox-font-variant)
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-bottom-right-font-variation-settings,
+      var(
+        --vs-page--mbox-bottom-font-variation-settings,
+        var(--vs-page--mbox-font-variation-settings)
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-bottom-right-font-weight,
+      var(--vs-page--mbox-bottom-font-weight, var(--vs-page--mbox-font-weight))
+    );
+    inline-size: var(
+      --vs-page--mbox-bottom-right-size-inline,
+      var(--vs-page--mbox-bottom-size-inline, var(--vs-page--mbox-size-inline))
+    );
+    letter-spacing: var(
+      --vs-page--mbox-bottom-right-letter-spacing,
+      var(
+        --vs-page--mbox-bottom-letter-spacing,
+        var(--vs-page--mbox-letter-spacing)
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-bottom-right-line-height,
+      var(--vs-page--mbox-bottom-line-height, var(--vs-page--mbox-line-height))
+    );
+    text-spacing: var(
+      --vs-page--mbox-bottom-right-text-spacing,
+      var(
+        --vs-page--mbox-bottom-text-spacing,
+        var(--vs-page--mbox-text-spacing)
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-bottom-right-text-transform,
+      var(
+        --vs-page--mbox-bottom-text-transform,
+        var(--vs-page--mbox-text-transform)
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-bottom-right-vertical-align,
+      var(
+        --vs-page--mbox-bottom-vertical-align,
+        var(--vs-page--mbox-vertical-align, middle)
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-bottom-right-visibility,
+      var(--vs-page--mbox-bottom-visibility, var(--vs-page--mbox-visibility))
+    );
+    writing-mode: var(
+      --vs-page--mbox-bottom-right-writing-mode,
+      var(
+        --vs-page--mbox-bottom-writing-mode,
+        var(--vs-page--mbox-writing-mode)
+      )
+    );
+  }
+
+  @bottom-right-corner {
+    border-top-color: var(
+      --vs-page--mbox-bottom-right-corner-border-color-top,
+      var(--vs-page--mbox-bottom-border-color-top)
+    );
+    border-top-style: var(
+      --vs-page--mbox-bottom-right-corner-border-style-top,
+      var(--vs-page--mbox-bottom-border-style-top, solid)
+    );
+    border-top-width: var(
+      --vs-page--mbox-bottom-right-corner-border-width-top,
+      var(--vs-page--mbox-bottom-border-width-top, 0)
+    );
+    margin-bottom: var(
+      --vs-page--mbox-bottom-right-corner-margin-bottom,
+      var(
+        --vs-page--mbox-bottom-margin-bottom,
+        calc(var(--vs-page--bleed) * -1)
+      )
+    );
+    margin-top: var(
+      --vs-page--mbox-bottom-right-corner-margin-top,
+      var(--vs-page--mbox-bottom-margin-top)
+    );
+    padding-bottom: var(
+      --vs-page--mbox-bottom-right-corner-padding-bottom,
+      var(--vs-page--mbox-bottom-padding-bottom, var(--vs-page--bleed))
+    );
+    padding-top: var(
+      --vs-page--mbox-bottom-right-corner-padding-top,
+      var(--vs-page--mbox-bottom-padding-top)
+    );
+    border-left-color: var(
+      --vs-page--mbox-bottom-right-corner-border-color-left,
+      var(--vs-page--mbox-right-border-color-left)
+    );
+    border-left-style: var(
+      --vs-page--mbox-bottom-right-corner-border-style-left,
+      var(--vs-page--mbox-right-border-style-left, solid)
+    );
+    border-left-width: var(
+      --vs-page--mbox-bottom-right-corner-border-width-left,
+      var(--vs-page--mbox-right-border-width-left, 0)
+    );
+    margin-left: var(
+      --vs-page--mbox-bottom-right-corner-margin-left,
+      var(--vs-page--mbox-right-margin-left)
+    );
+    margin-right: var(
+      --vs-page--mbox-bottom-right-corner-margin-right,
+      var(--vs-page--mbox-right-margin-right, calc(var(--vs-page--bleed) * -1))
+    );
+    padding-left: var(
+      --vs-page--mbox-bottom-right-corner-padding-left,
+      var(--vs-page--mbox-right-padding-left)
+    );
+    padding-right: var(
+      --vs-page--mbox-bottom-right-corner-padding-right,
+      var(--vs-page--mbox-right-padding-right, var(--vs-page--bleed))
+    );
+    background-color: var(
+      --vs-page--mbox-bottom-right-corner-background-color,
+      var(
+        --vs-page--mbox-bottom-background-color,
+        var(
+          --vs-page--mbox-right-background-color,
+          var(--vs-page--mbox-background-color)
+        )
+      )
+    );
+    color: var(
+      --vs-page--mbox-bottom-right-corner-text-color,
+      var(
+        --vs-page--mbox-bottom-text-color,
+        var(--vs-page--mbox-right-text-color, var(--vs-page--mbox-text-color))
+      )
+    );
+    font-family: var(
+      --vs-page--mbox-bottom-right-corner-font-family,
+      var(
+        --vs-page--mbox-bottom-font-family,
+        var(--vs-page--mbox-right-font-family, var(--vs-page--mbox-font-family))
+      )
+    );
+    font-feature-settings: var(
+      --vs-page--mbox-bottom-right-corner-font-feature-settings,
+      var(
+        --vs-page--mbox-bottom-font-feature-settings,
+        var(
+          --vs-page--mbox-right-font-feature-settings,
+          var(--vs-page--mbox-font-feature-settings)
+        )
+      )
+    );
+    font-kerning: var(
+      --vs-page--mbox-bottom-right-corner-font-kerning,
+      var(
+        --vs-page--mbox-bottom-font-kerning,
+        var(
+          --vs-page--mbox-right-font-kerning,
+          var(--vs-page--mbox-font-kerning)
+        )
+      )
+    );
+    font-size: var(
+      --vs-page--mbox-bottom-right-corner-font-size,
+      var(
+        --vs-page--mbox-bottom-font-size,
+        var(--vs-page--mbox-right-font-size, var(--vs-page--mbox-font-size))
+      )
+    );
+    font-stretch: var(
+      --vs-page--mbox-bottom-right-corner-font-stretch,
+      var(
+        --vs-page--mbox-bottom-font-stretch,
+        var(
+          --vs-page--mbox-right-font-stretch,
+          var(--vs-page--mbox-font-stretch)
+        )
+      )
+    );
+    font-style: var(
+      --vs-page--mbox-bottom-right-corner-font-style,
+      var(
+        --vs-page--mbox-bottom-font-style,
+        var(--vs-page--mbox-right-font-style, var(--vs-page--mbox-font-style))
+      )
+    );
+    font-variant: var(
+      --vs-page--mbox-bottom-right-corner-font-variant,
+      var(
+        --vs-page--mbox-bottom-font-variant,
+        var(
+          --vs-page--mbox-right-font-variant,
+          var(--vs-page--mbox-font-variant)
+        )
+      )
+    );
+    font-variation-settings: var(
+      --vs-page--mbox-bottom-right-corner-font-variation-settings,
+      var(
+        --vs-page--mbox-bottom-font-variation-settings,
+        var(
+          --vs-page--mbox-right-font-variation-settings,
+          var(--vs-page--mbox-font-variation-settings)
+        )
+      )
+    );
+    font-weight: var(
+      --vs-page--mbox-bottom-right-corner-font-weight,
+      var(
+        --vs-page--mbox-bottom-font-weight,
+        var(--vs-page--mbox-right-font-weight, var(--vs-page--mbox-font-weight))
+      )
+    );
+    inline-size: var(
+      --vs-page--mbox-bottom-right-corner-size-inline,
+      var(
+        --vs-page--mbox-bottom-size-inline,
+        var(--vs-page--mbox-right-size-inline, var(--vs-page--mbox-size-inline))
+      )
+    );
+    letter-spacing: var(
+      --vs-page--mbox-bottom-right-corner-letter-spacing,
+      var(
+        --vs-page--mbox-bottom-letter-spacing,
+        var(
+          --vs-page--mbox-right-letter-spacing,
+          var(--vs-page--mbox-letter-spacing)
+        )
+      )
+    );
+    line-height: var(
+      --vs-page--mbox-bottom-right-corner-line-height,
+      var(
+        --vs-page--mbox-bottom-line-height,
+        var(--vs-page--mbox-right-line-height, var(--vs-page--mbox-line-height))
+      )
+    );
+    text-spacing: var(
+      --vs-page--mbox-bottom-right-corner-text-spacing,
+      var(
+        --vs-page--mbox-bottom-text-spacing,
+        var(
+          --vs-page--mbox-right-text-spacing,
+          var(--vs-page--mbox-text-spacing)
+        )
+      )
+    );
+    text-transform: var(
+      --vs-page--mbox-bottom-right-corner-text-transform,
+      var(
+        --vs-page--mbox-bottom-text-transform,
+        var(
+          --vs-page--mbox-right-text-transform,
+          var(--vs-page--mbox-text-transform)
+        )
+      )
+    );
+    vertical-align: var(
+      --vs-page--mbox-bottom-right-corner-vertical-align,
+      var(
+        --vs-page--mbox-bottom-vertical-align,
+        var(
+          --vs-page--mbox-right-vertical-align,
+          var(--vs-page--mbox-vertical-align, middle)
+        )
+      )
+    );
+    visibility: var(
+      --vs-page--mbox-bottom-right-corner-visibility,
+      var(
+        --vs-page--mbox-bottom-visibility,
+        var(--vs-page--mbox-right-visibility, var(--vs-page--mbox-visibility))
+      )
+    );
+    writing-mode: var(
+      --vs-page--mbox-bottom-right-corner-writing-mode,
+      var(
+        --vs-page--mbox-bottom-writing-mode,
+        var(
+          --vs-page--mbox-right-writing-mode,
+          var(--vs-page--mbox-writing-mode)
+        )
+      )
+    );
+  }
+}
+
+@page :left {
+  @top-left-corner {
+    --content: var(
+      --vs-page--mbox-top-left-corner-content,
+      var(--vs-page--mbox-top-outside-corner-content)
+    );
+  }
+
+  @top-left {
+    --content: var(
+      --vs-page--mbox-top-left-content,
+      var(--vs-page--mbox-top-outside-content)
+    );
+  }
+
+  @top-right {
+    --content: var(
+      --vs-page--mbox-top-right-content,
+      var(--vs-page--mbox-top-inside-content)
+    );
+  }
+
+  @top-right-corner {
+    --content: var(
+      --vs-page--mbox-top-right-corner-content,
+      var(--vs-page--mbox-top-inside-corner-content)
+    );
+  }
+
+  @left-top {
+    --content: var(
+      --vs-page--mbox-left-top-content,
+      var(--vs-page--mbox-outside-top-content)
+    );
+  }
+
+  @left-middle {
+    --content: var(
+      --vs-page--mbox-left-middle-content,
+      var(--vs-page--mbox-outside-middle-content)
+    );
+  }
+
+  @left-bottom {
+    --content: var(
+      --vs-page--mbox-left-bottom-content,
+      var(--vs-page--mbox-outside-bottom-content)
+    );
+  }
+
+  @right-top {
+    --content: var(
+      --vs-page--mbox-right-top-content,
+      var(--vs-page--mbox-inside-top-content)
+    );
+  }
+
+  @right-middle {
+    --content: var(
+      --vs-page--mbox-right-middle-content,
+      var(--vs-page--mbox-inside-middle-content)
+    );
+  }
+
+  @right-bottom {
+    --content: var(
+      --vs-page--mbox-right-bottom-content,
+      var(--vs-page--mbox-inside-bottom-content)
+    );
+  }
+
+  @bottom-left-corner {
+    --content: var(
+      --vs-page--mbox-bottom-left-corner-content,
+      var(--vs-page--mbox-bottom-outside-corner-content)
+    );
+  }
+
+  @bottom-left {
+    --content: var(
+      --vs-page--mbox-bottom-left-content,
+      var(--vs-page--mbox-bottom-outside-content)
+    );
+  }
+
+  @bottom-right {
+    --content: var(
+      --vs-page--mbox-bottom-right-content,
+      var(--vs-page--mbox-bottom-inside-content)
+    );
+  }
+
+  @bottom-right-corner {
+    --content: var(
+      --vs-page--mbox-bottom-right-corner-content,
+      var(--vs-page--mbox-bottom-inside-corner-content)
+    );
+  }
+}
+
+@page :right {
+  @top-left-corner {
+    --content: var(
+      --vs-page--mbox-top-left-corner-content,
+      var(--vs-page--mbox-top-inside-corner-content)
+    );
+  }
+
+  @top-left {
+    --content: var(
+      --vs-page--mbox-top-left-content,
+      var(--vs-page--mbox-top-inside-content)
+    );
+  }
+
+  @top-right {
+    --content: var(
+      --vs-page--mbox-top-right-content,
+      var(--vs-page--mbox-top-outside-content)
+    );
+  }
+
+  @top-right-corner {
+    --content: var(
+      --vs-page--mbox-top-right-corner-content,
+      var(--vs-page--mbox-top-outside-corner-content)
+    );
+  }
+
+  @left-top {
+    --content: var(
+      --vs-page--mbox-left-top-content,
+      var(--vs-page--mbox-inside-top-content)
+    );
+  }
+
+  @left-middle {
+    --content: var(
+      --vs-page--mbox-left-middle-content,
+      var(--vs-page--mbox-inside-middle-content)
+    );
+  }
+
+  @left-bottom {
+    --content: var(
+      --vs-page--mbox-left-bottom-content,
+      var(--vs-page--mbox-inside-bottom-content)
+    );
+  }
+
+  @right-top {
+    --content: var(
+      --vs-page--mbox-right-top-content,
+      var(--vs-page--mbox-outside-top-content)
+    );
+  }
+
+  @right-middle {
+    --content: var(
+      --vs-page--mbox-right-middle-content,
+      var(--vs-page--mbox-outside-middle-content)
+    );
+  }
+
+  @right-bottom {
+    --content: var(
+      --vs-page--mbox-right-bottom-content,
+      var(--vs-page--mbox-outside-bottom-content)
+    );
+  }
+
+  @bottom-left-corner {
+    --content: var(
+      --vs-page--mbox-bottom-left-corner-content,
+      var(--vs-page--mbox-bottom-inside-corner-content)
+    );
+  }
+
+  @bottom-left {
+    --content: var(
+      --vs-page--mbox-bottom-left-content,
+      var(--vs-page--mbox-bottom-inside-content)
+    );
+  }
+
+  @bottom-right {
+    --content: var(
+      --vs-page--mbox-bottom-right-content,
+      var(--vs-page--mbox-bottom-outside-content)
+    );
+  }
+
+  @bottom-right-corner {
+    --content: var(
+      --vs-page--mbox-bottom-right-corner-content,
+      var(--vs-page--mbox-bottom-outside-corner-content)
+    );
+  }
+}
+
+@page {
+  @top-left-corner {
+    content: var(--content, '');
+  }
+
+  @top-left {
+    content: var(--content, '');
+  }
+
+  @top-right {
+    content: var(--content, '');
+  }
+
+  @top-right-corner {
+    content: var(--content, '');
+  }
+
+  @left-top {
+    content: var(--content, '');
+  }
+
+  @left-middle {
+    content: var(--content, '');
+  }
+
+  @left-bottom {
+    content: var(--content, '');
+  }
+
+  @right-top {
+    content: var(--content, '');
+  }
+
+  @right-middle {
+    content: var(--content, '');
+  }
+
+  @right-bottom {
+    content: var(--content, '');
+  }
+
+  @bottom-left-corner {
+    content: var(--content, '');
+  }
+
+  @bottom-left {
+    content: var(--content, '');
+  }
+
+  @bottom-right {
+    content: var(--content, '');
+  }
+
+  @bottom-right-corner {
+    content: var(--content, '');
+  }
+}
+
+@page :first {
+  counter-reset: vs-counter-doc vs-counter-part vs-counter-chapter
+    vs-counter-appendix var(--vs-first-page-counter-reset,);
+}
+
+/*
+ * Page references
+ */
+
+a[data-ref='page']::before {
+  content: var(--vs-page--call-content, var(--vs--crossref-call-content,));
+  display: var(--vs-page--call-display, var(--vs--crossref-call-display,));
+}
+
+/*
+ * document counters
+ */
+
+:is(html, body):is(.chapter, [role='doc-chapter']) {
+  page: chapter-document;
+}
+
+:is(html, body):is(.part, [role='doc-part']) {
+  page: part-document;
+}
+
+:is(html, body):is(.part, [role='doc-part']):is(
+    .chapter,
+    [role='doc-chapter']
+  ) {
+  page: part-chapter-document;
+}
+
+:is(html, body):has([role='doc-toc']) {
+  page: toc-document;
+}
+
+:is(html, body):has([role='doc-cover']) {
+  page: cover-document;
+}
+
+@page :nth(1) {
+  counter-reset: var(--vs-document-first-page-counter-reset,);
+  counter-increment: var(--vs-page--doc-counter-increment, vs-counter-doc)
+    var(--vs-document-first-page-counter-increment,);
+}
+
+@page chapter-document {
+  --vs-page--doc-counter-increment: vs-counter-doc vs-counter-chapter;
+}
+
+@page part-document {
+  --vs-page--doc-counter-increment: vs-counter-doc vs-counter-part;
+}
+
+@page part-chapter-document {
+  --vs-page--doc-counter-increment: vs-counter-doc vs-counter-part
+    vs-counter-chapter;
+}
+
+@page toc-document {
+  /* Don't increment vs-counter-doc for ToC documents */
+  --vs-page--doc-counter-increment: vs-counter-doc 0;
+}
+
+@page cover-document {
+  /* Don't increment vs-counter-doc for cover documents */
+  --vs-page--doc-counter-increment: vs-counter-doc 0;
+  --vs-page--mbox-visibility: var(--vs-page--cover-page-mbox-visibility);
+}
+
+/*
+ * Appendix documents
+ */
+
+:is(html, body):is(.appendix, [role='doc-appendix']) {
+  page: appendix;
+}
+
+@page appendix {
+  --vs-page--doc-counter-increment: vs-counter-doc vs-counter-appendix;
+}
+
+/*
+ * cover pages
+ */
+
+.cover,
+section:has(> .cover:first-child) {
+  page: cover;
+}
+
+@page cover {
+  --vs-page--mbox-visibility: var(--vs-page--cover-page-mbox-visibility);
+}
+
+/*
+ * named page for other common roles
+ * https://kb.daisy.org/publishing/docs/html/dpub-aria/index.html
+ */
+
+:is(html, body):is(.acknowledgments, [role='doc-acknowledgments']) {
+  page: acknowledgments;
+}
+
+:is(html, body):is(.afterword, [role='doc-afterword']) {
+  page: afterword;
+}
+
+:is(html, body):is(.bibliography, [role='doc-bibliography']) {
+  page: bibliography;
+}
+
+:is(html, body):is(.conclusion, [role='doc-conclusion']) {
+  page: conclusion;
+}
+
+:is(html, body):is(.colophon, [role='doc-colophon']) {
+  page: colophon;
+}
+
+:is(html, body):is(.credits, [role='doc-credits']) {
+  page: credits;
+}
+
+:is(html, body):is(.dedication, [role='doc-dedication']) {
+  page: dedication;
+}
+
+:is(html, body):is(.epigraph, [role='doc-epigraph']) {
+  page: epigraph;
+}
+
+:is(html, body):is(.epilogue, [role='doc-epilogue']) {
+  page: epilogue;
+}
+
+:is(html, body):is(.errata, [role='doc-errata']) {
+  page: errata;
+}
+
+:is(html, body):is(.foreword, [role='doc-foreword']) {
+  page: foreword;
+}
+
+:is(html, body):is(.glossary, [role='doc-glossary']) {
+  page: glossary;
+}
+
+:is(html, body):is(.index, [role='doc-index']) {
+  page: index;
+}
+
+:is(html, body):is(.introduction, [role='doc-introduction']) {
+  page: introduction;
+}
+
+:is(html, body):is(.preface, [role='doc-preface']) {
+  page: preface;
+}
+
+:is(html, body):is(.prologue, [role='doc-prologue']) {
+  page: prologue;
+}

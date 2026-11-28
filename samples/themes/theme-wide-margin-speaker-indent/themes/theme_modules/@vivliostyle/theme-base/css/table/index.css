@@ -1,0 +1,18 @@
+a[data-ref='tbl']::before {
+  content: var(--vs-table--call-content);
+  display: var(--vs-table--call-display);
+}
+
+figure:where(.tbl, :has(table)) figcaption::before,
+table caption::before,
+.tbl-caption::before {
+  content: var(--vs-table--marker-content);
+  display: var(--vs-table--marker-display);
+  margin-inline: var(--vs-table--marker-margin-inline);
+}
+
+figure:where(.tbl, :has(table)),
+table:has(caption),
+.tbl-caption {
+  counter-increment: vs-counter-tbl;
+}

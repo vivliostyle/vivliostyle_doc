@@ -1,0 +1,79 @@
+{
+  "@context": [
+    "https://schema.org",
+    "https://www.w3.org/ns/pub-context"
+  ],
+  "type": "Book",
+  "conformsTo": "https://github.com/vivliostyle/vivliostyle-cli",
+  "name": "電書協 ＥＰＵＢ ３ 制作ガイド　作品サンプル",
+  "author": "Vivliostyle <mail@vivliostyle.org>",
+  "inLanguage": "ja",
+  "readingProgression": "rtl",
+  "dateModified": "2026-11-28T03:27:42.454Z",
+  "readingOrder": [
+    {
+      "url": "cover.html",
+      "name": "電書協 ＥＰＵＢ ３ 制作ガイド　作品サンプル",
+      "rel": "cover",
+      "type": "LinkedResource"
+    },
+    {
+      "url": "templates/default/p-titlepage.html",
+      "name": "蜘蛛の糸"
+    },
+    {
+      "url": "templates/default/p-caution.html",
+      "name": "ご利用上の注意"
+    },
+    {
+      "url": "templates/default/p-toc.html",
+      "name": "Table of Contents",
+      "rel": "contents",
+      "type": "LinkedResource"
+    },
+    {
+      "url": "templates/default/p-001.html",
+      "name": "電書協EPUB3制作ガイド　作品サンプル"
+    },
+    {
+      "url": "templates/default/p-002.html",
+      "name": "蜘蛛の糸"
+    },
+    {
+      "url": "templates/default/p-cyushaku.html",
+      "name": "注釈"
+    },
+    {
+      "url": "templates/default/p-colophon.html",
+      "name": "奥付"
+    }
+  ],
+  "resources": [
+    "ebpaj_epub3guide/book-style.css",
+    "ebpaj_epub3guide/style-advance.css",
+    "ebpaj_epub3guide/style-check.css",
+    "ebpaj_epub3guide/style-reset.css",
+    "ebpaj_epub3guide/style-standard.css",
+    {
+      "rel": "cover",
+      "url": "templates/default/assets/cover.jpg",
+      "name": "Cover image",
+      "encodingFormat": "image/jpeg"
+    },
+    "templates/default/assets/gaiji-min-u8fe6.png",
+    "templates/default/assets/headmark.gif",
+    "templates/default/assets/img-001.jpg",
+    "templates/default/assets/img-002.png",
+    "templates/default/assets/img-003.png",
+    "templates/default/assets/img-004.png",
+    "templates/default/assets/logo-bunko.png",
+    "theme.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/ebpaj_epub3guide/book-style.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/ebpaj_epub3guide/style-advance.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/ebpaj_epub3guide/style-check.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/ebpaj_epub3guide/style-reset.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/ebpaj_epub3guide/style-standard.css",
+    "themes/theme_modules/@vivliostyle/theme-epub3j/theme.css"
+  ],
+  "links": []
+}

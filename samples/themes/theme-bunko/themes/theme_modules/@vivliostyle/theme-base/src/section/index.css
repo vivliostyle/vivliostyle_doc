@@ -1,0 +1,191 @@
+@define {
+  :root {
+    --vs-section--call-content: var(--vs-section--label)
+      var(--vs-section--call-counter-content);
+    --vs-section--call-counter-content: target-counters(
+      attr(href),
+      vs-counter-sections,
+      var(--vs-section--counter-delimiter),
+      var(--vs-section--counter-style, var(--vs-counter-style))
+    );
+    --vs-section--counter-delimiter: '.';
+    --vs-section--label: 'Section ';
+    --vs-section--marker-content: var(--vs-section--marker-counter-content);
+    --vs-section--marker-counter-content: counters(
+      vs-counter-sections,
+      var(--vs-section--counter-delimiter),
+      var(--vs-section--counter-style, var(--vs-counter-style))
+    );
+    --vs-section--marker-display: none;
+    --vs-section--marker-margin-inline-end: 1ch;
+    --vs-section--root-counter-reset: vs-counter-sections
+      var(--vs-section--root-counter-sections,) vs-counter-sec-h1
+      var(--vs-section--root-counter-sec-h1,) vs-counter-sec-h2
+      var(--vs-section--root-counter-sec-h2,) vs-counter-sec-h3
+      var(--vs-section--root-counter-sec-h3,) vs-counter-sec-h4
+      var(--vs-section--root-counter-sec-h4,) vs-counter-sec-h5
+      var(--vs-section--root-counter-sec-h5,) vs-counter-sec-h6
+      var(--vs-section--root-counter-sec-h6,);
+  }
+
+  :root:lang(ja) {
+    --vs-section--label: '節';
+    --vs-section--call-content: var(--vs-section--call-counter-content)
+      var(--vs-section--label);
+  }
+}
+
+@var section {
+  @var call {
+    a[data-ref='sec']::before {
+      content: ;
+      display: ;
+    }
+  }
+
+  @var h1-marker, marker {
+    section > h1:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  @var h2-marker, marker {
+    section > h2:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  @var h3-marker, marker {
+    section > h3:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  @var h4-marker, marker {
+    section > h4:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  @var h5-marker, marker {
+    section > h5:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  @var h6-marker, marker {
+    section > h6:first-child::before {
+      content: ;
+      display: ;
+      margin-inline-end: ;
+    }
+  }
+
+  /* `:where()` lets `section.level2 { ... }` in a theme win */
+  @var h1 {
+    :where(section:has(> h1:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+
+  @var h2 {
+    :where(section:has(> h2:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+
+  @var h3 {
+    :where(section:has(> h3:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+
+  @var h4 {
+    :where(section:has(> h4:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+
+  @var h5 {
+    :where(section:has(> h5:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+
+  @var h6 {
+    :where(section:has(> h6:first-child)) {
+      break-after: ;
+      break-before: ;
+      break-inside: ;
+    }
+  }
+}
+
+section:has(> h1:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h1;
+  counter-reset: vs-counter-sec-h2;
+}
+
+section:has(> h2:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h2;
+  counter-reset: vs-counter-sec-h3;
+}
+
+section:has(> h3:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h3;
+  counter-reset: vs-counter-sec-h4;
+}
+
+section:has(> h4:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h4;
+  counter-reset: vs-counter-sec-h5;
+}
+
+section:has(> h5:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h5;
+  counter-reset: vs-counter-sec-h6;
+}
+
+section:has(> h6:first-child) {
+  counter-increment: vs-counter-sections vs-counter-sec-h6;
+}
+
+section:has(> h1:first-child) > section:has(> h2:first-child):first-of-type {
+  counter-reset: vs-counter-sections vs-counter-sec-h3;
+}
+
+section:has(> h2:first-child) > section:has(> h3:first-child):first-of-type {
+  counter-reset: vs-counter-sections vs-counter-sec-h4;
+}
+
+section:has(> h3:first-child) > section:has(> h4:first-child):first-of-type {
+  counter-reset: vs-counter-sections vs-counter-sec-h5;
+}
+
+section:has(> h4:first-child) > section:has(> h5:first-child):first-of-type {
+  counter-reset: vs-counter-sections vs-counter-sec-h6;
+}
+
+section:has(> h5:first-child) > section:has(> h6:first-child):first-of-type {
+  counter-reset: vs-counter-sections;
+}

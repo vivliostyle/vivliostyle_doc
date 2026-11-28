@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ja" class="chapter"><head>
+    <meta charset="utf-8">
+    <title>実装夜話　夜話のあとに</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="../../theme.css">
+    <link rel="stylesheet" type="text/css" href="example.css">
+  </head>
+  <body class="chapter">
+    <section class="level1">
+      <h1 id="night-4">夜話のあとに</h1>
+      <p class="chapter-lead">2026年11月4日／振り返りの会にて</p>
+      <section class="level2">
+        <h2 id="3つを並べてみる">3つを並べてみる</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>3つ話し終えたので、最後に並べてみたい。順番に話してきて、途中から同じ話に思えてこなかった？</p>
+          <p><span class="speaker">柊</span>思えてきた。障害の起きた場所は毎回違うのに、つまずき方が同じ。</p>
+          <p><span class="speaker">真砂</span>整理するとこうなる。</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>夜</th>
+              <th>障害の起きた場所</th>
+              <th>疑われなかった前提</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="04-night-1.html#night-1" data-ref="chap-num"></a></td>
+              <td>通知ワーカー</td>
+              <td>異常なしなら正常であること</td>
+            </tr>
+            <tr>
+              <td><a href="05-night-2.html#night-2" data-ref="chap-num"></a></td>
+              <td>日次集計バッチ</td>
+              <td>処理は1回しか走らないこと</td>
+            </tr>
+            <tr>
+              <td><a href="06-night-3.html#night-3" data-ref="chap-num"></a></td>
+              <td>CIのビルド</td>
+              <td>キャッシュは最新であること</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="dialogue">
+          <p><span class="speaker">柊</span>右の列、どれも当日は誰も口に出してない。</p>
+          <p><span class="speaker">真砂</span>口に出さないから前提なんだよね。確かめたことがないものだけが、この列に入る。</p>
+          <p><span class="speaker">柊</span>そして3つとも、確かめるだけなら10分もかからなかった。キューを見る、実行回数を数える、キャッシュを切って流す。</p>
+          <p><span class="speaker">真砂</span>その10分の作業にたどり着くまでに、どれも何時間もかかってる。</p>
+        </div>
+        <div class="note">
+          <p>3つの障害で、原因の特定に費やされた時間は合計で8時間半、修正そのものに要した時間は合計で40分だった。この比率は特別ではない。多くの現場で、障害対応の時間はほとんどが「どこを見るか」を決めるために使われている。</p>
+        </div>
+        <blockquote>
+          <p>直すのは速い。見る場所を決めるのが遅い</p>
+        </blockquote>
+      </section>
+      <section class="level2">
+        <h2 id="行き詰まったときの5つの問い">行き詰まったときの5つの問い</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>それで、この本のためにまとめを作った。手が止まったときに読む5つの問い。</p>
+          <p><span class="speaker">柊</span>上から順に試すというより、どれか1つが刺さればいい、という並べ方にしてる。</p>
+          <ol>
+            <li>いま見ている画面は、いつの時点のものか。</li>
+            <li>その「正常」は、何を測った結果か。測っていないものを正常と呼んでいないか。</li>
+            <li>動く場所と動かない場所で、違うものは何か。壊れているかどうかは考えずに書き出す。</li>
+            <li>最後に成功したのはいつで、それから何が変わったか。自分たちの変更以外も含めて。</li>
+            <li>まっさらな状態からやり直すと、どうなるか。それを試すのに何分かかるか。</li>
+          </ol>
+          <p><span class="speaker">柊</span>4番目に「自分たちの変更以外も含めて」と入れたのは、3つめの夜のせい。</p>
+          <p><span class="speaker">真砂</span>3週間前の高速化ね。あれ、当日の変更を追うだけでは絶対に出てこない。</p>
+          <p><span class="speaker">柊</span>出てこない。引き金を引いた人と、銃を置いた人が別なんだよ。しかも両方とも、まったく正しい仕事をしてる。</p>
+          <p><span class="speaker">真砂</span>5番目の「何分かかるか」は。</p>
+          <p><span class="speaker">柊</span>切り分けの手段は、速くないと使われないから。30分かかる確認は、深夜2時には選ばれない。だからキャッシュなしで再実行するボタンを作った。</p>
+        </div>
+        <div class="note">
+          <p>障害対応の速さは、担当者の知識よりも、切り分けに使える手段が何分で終わるかに左右される。3つの夜のあと、この現場に追加されたものの多くは監視や修正そのものではなく、確認を速くするための道具だった。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="次の夜まで">次の夜まで</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>最後に、これから同じ夜を迎える人に何か。</p>
+          <p><span class="speaker">柊</span>特別なことは何もしていない、ということくらいかな。3つとも、ログには最初から答えが書いてあった。読み取れる形になっていなかっただけで。</p>
+          <p><span class="speaker">真砂</span>読み取れる形にするのが仕事、ということか。</p>
+          <p><span class="speaker">柊</span>そう思ってる。それと、どんな夜でも終わりは来る。3回とも来たから、これは経験から言える。</p>
+          <p><span class="speaker">真砂</span>いい締めだ。次の号でまた話そう。</p>
+          <p><span class="speaker">柊</span>次がないことを願ってるけどね。</p>
+        </div>
+        <div class="note">
+          <p>本書の収録は2026年11月4日、社内の振り返りの会に続けて行われた。次号では、この現場が「復旧手順を書いたのに誰も読まなかった」問題にどう向き合ったかを扱う予定である。</p>
+        </div>
+      </section>
+    </section>
+  
+
+</body></html>
