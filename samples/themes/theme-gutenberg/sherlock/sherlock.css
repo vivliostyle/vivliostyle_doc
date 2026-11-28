@@ -128,3 +128,8 @@ blockquote p:first-of-type:before {
   margin-left: -1.5ch;
   line-height: 1;
 }
+
+/* Page size from `size: 'A5'` in vivliostyle.config.js, added by vivliostyle_doc/samples/themes/build.mjs for the webpub */
+:root {
+  --vs-page--size: A5;
+}

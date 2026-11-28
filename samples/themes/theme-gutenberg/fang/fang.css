@@ -15,3 +15,8 @@
     counter(vs-counter-sec-h3, upper-roman) '—';
   --vs-section--h3-marker-margin-inline-end: 0;
 }
+
+/* Page size from `size: 'A5'` in vivliostyle.config.js, added by vivliostyle_doc/samples/themes/build.mjs for the webpub */
+:root {
+  --vs-page--size: A5;
+}

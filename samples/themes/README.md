@@ -39,6 +39,10 @@ node samples/themes/build.mjs ../themes theme-academic   # specific themes
 
 The script loads each theme's own `vivliostyle.config.js` (the one used by
 `pnpm example:build`) and only replaces its output with a webpub in this
-directory. Copied theme packages are placed under `themes/theme_modules/`
+directory. Since `size` in `vivliostyle.config.js` only applies to PDF
+output, for a theme whose CSS does not set `--vs-page--size` the script adds
+it to the theme's stylesheet in the webpub (`148mm,210mm` becomes
+`148mm 210mm`), so that Vivliostyle Viewer shows the intended page size.
+Copied theme packages are placed under `themes/theme_modules/`
 instead of `themes/node_modules/`, because GitHub Pages does not publish
 `node_modules` directories.

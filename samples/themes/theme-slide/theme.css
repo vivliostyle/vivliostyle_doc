@@ -215,3 +215,8 @@ section:has(> .cover:first-child) .author ul {
   --vs-page--mbox-visibility: hidden;
   margin: var(--vs-theme-slide--image-full-page-margin);
 }
+
+/* Page size from `size: '210mm,148mm'` in vivliostyle.config.js, added by vivliostyle_doc/samples/themes/build.mjs for the webpub */
+:root {
+  --vs-page--size: 210mm 148mm;
+}
