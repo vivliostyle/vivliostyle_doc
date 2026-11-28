@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="ja" class="chapter"><head>
+    <meta charset="utf-8">
+    <title>実装夜話　ビルドが壊れた夜</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="../../theme.css">
+    <link rel="stylesheet" type="text/css" href="example.css">
+  </head>
+  <body class="chapter">
+    <section class="level1">
+      <h1 id="night-3">ビルドが壊れた夜</h1>
+      <p class="chapter-lead">2026年10月29日／CIのビルド</p>
+      <section class="level2">
+        <h2 id="22時に落ちたビルド">22時に落ちたビルド</h2>
+        <div class="dialogue">
+          <p><span class="speaker">柊</span>まず状況から共有するね。22時ちょうど、mainのCIが失敗した。依存解決の段階で、あるパッケージの指定バージョンが見つからない、というエラーで落ちてる。</p>
+          <p><span class="speaker">真砂</span>ローカルでは再現しないやつ？</p>
+          <p><span class="speaker">柊</span>そう。手元だと何事もなくビルドできる。同じコミット、同じコマンドなのに、CIでだけ、そんなバージョンはないと言われて失敗する。</p>
+          <p><span class="speaker">真砂</span>その時点では、みんなレジストリ側の障害を疑ったんだよね。落ちる場所がいかにもそれっぽいから。</p>
+          <p><span class="speaker">柊</span>いかにもそれっぽかった。しかもその日は、翌朝にリリースを控えてた。mainのビルドが通らないままだと出せない。</p>
+          <p><span class="speaker">真砂</span>直前に入った変更は。</p>
+          <p><span class="speaker">柊</span>21時52分に、共通UIライブラリを2.4.0から2.5.0に上げる変更がマージされてる。ロックファイルも一緒に更新されてた。</p>
+          <p><span class="speaker">真砂</span>それが原因だと思うよね、普通は。</p>
+          <p><span class="speaker">柊</span>思う。だから最初に、その変更を戻してみた。戻せばmainのビルドは通るはずだった。</p>
+          <p><span class="speaker">真砂</span>通らなかった。</p>
+          <p><span class="speaker">柊</span>通った。それで安心して、そのまま解散しかけた。</p>
+          <p><span class="speaker">真砂</span>安心しちゃだめなやつだ。</p>
+          <p><span class="speaker">柊</span>だめだった。だって、その変更自体はどこも悪くない。PRのビルドは通ってるんだから。戻すのは応急処置で、原因の説明にはならない。</p>
+        </div>
+        <div class="note">
+          <p>この夜の対応が長引いたのは、原因がいつも疑う場所になかったからだ。ログはたしかに依存解決の失敗を告げていたが、依存そのものは何も壊れていなかった。記録によれば、最初の1時間はほぼ全員がレジストリのステータスページを見つめて過ごしている。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="レジストリを疑う">レジストリを疑う</h2>
+        <div class="dialogue">
+          <p><span class="speaker">柊</span>結論から言うと、レジストリは生きてた。試しにレジストリを直接叩いてみたら、ちゃんと2.5.0が返ってくる。</p>
+          <p><span class="speaker">真砂</span>じゃあネットワークでもレジストリでもない。</p>
+          <p><span class="speaker">柊</span>うん。プロキシもDNSも問題なし。切り分けを進めるほど、容疑者がひとりずつ消えていく感じだった。</p>
+          <p><span class="speaker">真砂</span>そのとき、ランナーの中には入ってみた？</p>
+          <p><span class="speaker">柊</span>入った。ランナーを1台つかまえて、手で同じコマンドを打った。そうしたら通る。</p>
+          <p><span class="speaker">真砂</span>通るんだ。</p>
+          <p><span class="speaker">柊</span>通る。同じマシンの、同じネットワークで、手で打つと通って、パイプラインから流すと落ちる。ここがいちばんわけが分からなかった。</p>
+          <p><span class="speaker">真砂</span>それ、たいてい環境変数か設定ファイルの違いだよね。</p>
+          <p><span class="speaker">柊</span>そう思って、環境変数を全部並べて突き合わせた。20分かけたけど、差はなかった。</p>
+        </div>
+        <div class="note">
+          <p>このとき比べていたのは、ランナーの上で手で打ったときと、パイプラインから流したときの環境変数だった。パイプラインがコマンドの前に何をしているか、という一段外側は、比較の対象に入っていない。あとから見れば、答えはその外側にあった。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="消えていく候補">消えていく候補</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>0時をまわったあたりだよね、たしか。</p>
+          <p><span class="speaker">柊</span>まわってた。そのころには、疑ったものの一覧がホワイトボードに10個くらい並んでて、全部に横線が引いてあった。レジストリ、ネットワーク、プロキシ、DNS、ランナーの世代、依存のバージョン、ロックファイルの破損、時計のずれ。</p>
+          <p><span class="speaker">真砂</span>時計まで疑ったのか。</p>
+          <p><span class="speaker">柊</span>疑うものがなくなると、時計を疑うんだよ。</p>
+          <p><span class="speaker">真砂</span>そこでいったん手を止めたんだよね。そもそも問いの立て方が合っているのか、って。</p>
+          <p><span class="speaker">柊</span>止めた。ホワイトボードの横線を見てて、これは候補が尽きたんじゃなくて、候補の出し方が間違ってるんだと思った。</p>
+          <p><span class="speaker">真砂</span>どう変えたの。</p>
+          <p><span class="speaker">柊</span>何が壊れているかを探すのをやめて、手元とCIで違うものを全部書き出すことにした。壊れているかどうかは関係なく、違うものを全部。</p>
+        </div>
+        <div class="note">
+          <p>障害対応の現場では、切り分けが進むほど手詰まりに見えることがある。疑わしい箇所をひとつずつ潰して、どれも原因ではなかったとき、残るのは「前提のどこかが間違っている」という可能性だけになる。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="読み飛ばしていた1行">読み飛ばしていた1行</h2>
+        <div class="dialogue">
+          <p><span class="speaker">柊</span>ログを頭から読み直した。すると依存を解決するより前に、ふだんは読み飛ばしている1行があった。<code>Restoring cache</code>。</p>
+          <p><span class="speaker">真砂</span>CIのビルドキャッシュか。</p>
+          <p><span class="speaker">柊</span>そう。しかも、復元したキャッシュの保存日が出てた。10月8日。</p>
+          <p><span class="speaker">真砂</span>3週間前。</p>
+          <p><span class="speaker">柊</span>3週間前の中身を、その夜のビルドは最新だと思って使っていた。</p>
+          <figure class="language-text">
+            <figcaption>ビルドのログ（抜粋）</figcaption>
+            <pre class="language-text"><code class="language-text">[00:00:03] Restoring cache: deps-x86_64 (saved 2026-10-08)
+[00:00:19] Resolving dependencies (network: disabled)
+[00:00:21] error: no matching version found for shared-ui@2.5.0
+[00:00:21] Job failed (elapsed 21s)</code></pre>
+          </figure>
+          <p><span class="speaker">真砂</span>2行目、ネットワークが無効になってる。</p>
+          <p><span class="speaker">柊</span>そこが2つめの発見だった。3週間前に、CIを速くするための変更が共通のパイプライン定義に入ってる。依存の解決をキャッシュだけで済ませて、レジストリには問い合わせない設定。</p>
+          <p><span class="speaker">真砂</span>速くはなったの。</p>
+          <p><span class="speaker">柊</span>なった。1回あたり40秒くらい縮んだ。悪い変更じゃないんだよ、単体では。</p>
+          <p><span class="speaker">真砂</span>じゃあ、キャッシュの中には2.5.0が入っていないのに、外に取りにいくこともできない状態だった。</p>
+          <p><span class="speaker">柊</span>そういうこと。パッケージマネージャから見ると、自分が知っている一覧に2.5.0が載っていない。だから返す答えは、そんなバージョンは存在しません、になる。</p>
+          <p><span class="speaker">真砂</span>レジストリに本当にないときと、まったく同じ文面が出るわけだ。</p>
+          <p><span class="speaker">柊</span>同じ文面が出る。あの3時間の半分は、この文面のせいだと思ってる。</p>
+        </div>
+        <div class="note">
+          <p>依存が見つからないという表示は、レジストリに存在しない場合と、こちらから問い合わせていない場合の両方で出る。前者は相手の問題であり、後者はこちらの設定の問題だが、利用者に見えるのは同じ1行である。エラーメッセージが原因の場所を指し示すとはかぎらない。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="3週間前のままのキャッシュ">3週間前のままのキャッシュ</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>そこまで分かって、どう確かめたの。</p>
+          <p><span class="speaker">柊</span>キャッシュを使わない設定で同じビルドを流した。2分待って、通った。</p>
+          <p><span class="speaker">真砂</span>それで確定だ。</p>
+          <p><span class="speaker">柊</span>確定。0時55分。ここまでで3時間近く経ってた。</p>
+          <p><span class="speaker">真砂</span>キャッシュのキーはどうなってたの。</p>
+          <p><span class="speaker">柊</span><code>deps-</code>のあとにランナーの種類を付けただけ。<code>deps-x86_64</code>。それだけ。</p>
+          <p><span class="speaker">真砂</span>依存の内容がキーに入っていない。</p>
+          <p><span class="speaker">柊</span>入っていない。だから、依存が何に変わろうと同じキーを引く。しかもうちのCIは、同じキーのキャッシュがすでにあるときは上書きしない仕様だった。</p>
+          <p><span class="speaker">真砂</span>じゃあ10月8日のものが、そのまま残り続けたのか。</p>
+          <p><span class="speaker">柊</span>残り続けた。3週間、誰も依存を触らなかったから、誰も困らなかった。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="なぜあの夜まで平気だったのか">なぜあの夜まで平気だったのか</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>そこ、いちばん聞きたかったところ。壊れる下地は3週間前からあったのに、なんであの夜まで何も起きなかったの。</p>
+          <p><span class="speaker">柊</span>条件が3つ揃う必要があったから。1つめ、キャッシュのキーに依存の内容が入っていないこと。これは最初からずっとそう。</p>
+          <p><span class="speaker">真砂</span>2つめが、ネットワークを使わない設定。</p>
+          <p><span class="speaker">柊</span>3週間前に入った。ここまでは、まだ何も起きない。キャッシュの中身とロックファイルが一致しているうちは、外に問い合わせる必要がないんだから。</p>
+          <p><span class="speaker">真砂</span>3つめが、依存の更新。</p>
+          <p><span class="speaker">柊</span>それが21時52分。この瞬間に、ロックファイルはキャッシュより新しくなった。3つ揃った。</p>
+          <p><span class="speaker">真砂</span>PRのビルドが通ってたのは。</p>
+          <p><span class="speaker">柊</span>キャッシュがブランチごとに分かれていたから。新しいブランチにはキャッシュがなくて、ゼロから解決される。ゼロから解決するときはネットワークを使うから、2.5.0はちゃんと取れる。</p>
+          <p><span class="speaker">真砂</span>PRでは正しく動いて、mainに入った瞬間に壊れる。いちばん見つけにくい形だ。</p>
+          <p><span class="speaker">柊</span>しかも、そのとき作られたキャッシュはそのブランチのものとして保存されて、mainには何も残らない。mainのキャッシュは10月8日のまま。</p>
+        </div>
+        <div class="note">
+          <p>直接の引き金は依存の更新だが、それを障害に変えたのは3週間前の高速化と、最初からあったキャッシュキーの設計である。単独では無害な3つの判断が、時間をおいて重なったときに初めて表に出た。3週間という間隔が、変更と結果を結びつけるのをいっそう難しくした。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="3行の修正">3行の修正</h2>
+        <blockquote>
+          <p>壊れていたのはコードじゃなく、前提のほうだった</p>
+        </blockquote>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>つまりコードは一行も間違っていなかった。間違っていたのは、キャッシュは常に最新である、という誰も口に出さない前提のほう。</p>
+          <p><span class="speaker">柊</span>そういうこと。キャッシュのキーにロックファイルのハッシュを含めた。それで再発は止まった。修正自体はたった3行。</p>
+          <figure class="language-yaml">
+            <figcaption>ci/pipeline.yml — 再発を止めた3行</figcaption>
+            <pre class="language-yaml"><code class="language-yaml"><span class="token key atrule">cache</span><span class="token punctuation">:</span>
+  <span class="token key atrule">key</span><span class="token punctuation">:</span> deps<span class="token punctuation">-</span>\<span class="token punctuation">{</span><span class="token punctuation">{</span> runner.arch <span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">-</span>\<span class="token punctuation">{</span><span class="token punctuation">{</span> checksum "deps.lock" <span class="token punctuation">}</span><span class="token punctuation">}</span>
+  <span class="token key atrule">paths</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'.pkg-store'</span><span class="token punctuation">,</span> <span class="token string">'.pkg-meta'</span><span class="token punctuation">]</span></code></pre>
+          </figure>
+          <p><span class="speaker">真砂</span>ロックファイルが変われば、キーも変わる。</p>
+          <p><span class="speaker">柊</span>変わる。新しいキーのキャッシュはまだないから、ゼロから解決される。依存が変わっていない日は今までどおりキャッシュが効く。</p>
+          <p><span class="speaker">真砂</span>速さは落ちない。</p>
+          <p><span class="speaker">柊</span>落ちない。依存を更新した直後の1回だけ40秒遅くなる。それくらいの代償なら払っていい。</p>
+          <p><span class="speaker">真砂</span>原因にたどり着くまでが3時間で、直すのが3行。障害対応って、だいたいそういう配分になるよね。</p>
+          <p><span class="speaker">柊</span>なる。3行の中身より、その3行を書ける状態にたどり着くまでが本番なんだと思ってる。</p>
+        </div>
+      </section>
+      <section class="level2">
+        <h2 id="次の夜のために">次の夜のために</h2>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>再発防止としては、キーの修正のほかに何を入れた。</p>
+          <p><span class="speaker">柊</span>4つ。1つめは、ネットワークを使わない設定をやめて、キャッシュにないものは取りにいくように戻した。速さのために正しさを削るなら、削っていい場面を選ばないと危ない。</p>
+          <p><span class="speaker">真砂</span>2つめは。</p>
+          <p><span class="speaker">柊</span>キャッシュを使わずに再実行するボタンを、誰でも押せる場所に置いた。押せば数分で切り分けが1つ進む。あの夜これがあれば、3時間が30分で済んでいた。</p>
+          <p><span class="speaker">真砂</span>3つめ。</p>
+          <p><span class="speaker">柊</span>ログの出し方。<code>Restoring cache</code>の行の直後に、そのキャッシュがいつ保存されたものかを必ず出すようにした。もともと出てはいたんだけど、行末のかっこ書きで誰も見ていなかったから、独立した行にした。</p>
+          <p><span class="speaker">真砂</span>4つめは、たしか一覧を作ったんだよね。</p>
+          <p><span class="speaker">柊</span>手元とCIで違うものの一覧。設定ファイル、環境変数、ネットワークの可否、キャッシュの有無、時計。作るのに半日かかったけど、次に「手元では動く」が起きたとき、最初に開くのはこれになる。</p>
+        </div>
+        <div class="note">
+          <p>この一覧は、本書の編集中にすでに2回参照されている。1回目は、一覧に載っていた項目がそのまま原因だった。2回目は載っていなかった項目が原因で、その日のうちに項目が1つ書き足された。</p>
+        </div>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>そういえば、翌朝のリリースはどうなったの。</p>
+          <p><span class="speaker">柊</span>出した。1時20分にビルドが通って、そのあと30分だけ議論した。原因が分かった直後にそのまま出していいのか、と。</p>
+          <p><span class="speaker">真砂</span>直したのはCIの設定で、製品のコードじゃないもんね。</p>
+          <p><span class="speaker">柊</span>そう。だから出せる、という理屈と、怖い、という感覚が半々だった。最後は、ビルドが通った理由を全員が説明できるなら出す、ということにした。</p>
+          <p><span class="speaker">真砂</span>いい基準だ。</p>
+          <p><span class="speaker">柊</span>あの夜に決めたことの中で、いちばん残したいのはこれ。通ったから出す、じゃなくて、通った理由が言えるから出す。</p>
+          <p><span class="speaker">真砂</span>1つめの夜と、同じところに戻ってきたね。</p>
+          <p><span class="speaker">柊</span>戻ってきた。「正常」も「成功」も、それだけでは何も語っていない。</p>
+        </div>
+        <div class="dialogue">
+          <p><span class="speaker">真砂</span>最後にひとつ。あの夜、いちばん効いた判断はどれだったと思う。</p>
+          <p><span class="speaker">柊</span>手を止めたところ。0時すぎに、候補を出すのをやめて違いを書き出すことにした、あの10分。あそこで方向が変わってなかったら、朝まで時計を疑ってたと思う。</p>
+        </div>
+        <div class="note">
+          <p>社内の振り返りで、この一件から教訓として残ったのは修正手順ではなく、「行き詰まったら、まず自分の前提を疑え」という一文だった。答えは最初からログに書いてあったのだ。</p>
+        </div>
+      </section>
+    </section>
+  
+
+</body></html>

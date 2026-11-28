@@ -1,0 +1,97 @@
+{
+  "@context": [
+    "https://schema.org",
+    "https://www.w3.org/ns/pub-context"
+  ],
+  "type": "Book",
+  "conformsTo": "https://github.com/vivliostyle/vivliostyle-cli",
+  "name": "A4判広版対談形式",
+  "author": "Vivliostyle <mail@vivliostyle.org>",
+  "inLanguage": "ja",
+  "dateModified": "2026-11-28T03:27:45.433Z",
+  "readingOrder": [
+    {
+      "url": "templates/default/01-cover.html",
+      "name": "実装夜話——障害対応の現場から"
+    },
+    {
+      "url": "templates/default/02-contents.html",
+      "name": "もくじ",
+      "rel": "contents",
+      "type": "LinkedResource"
+    },
+    {
+      "url": "templates/default/03-intro.html",
+      "name": "実装夜話　はじめに"
+    },
+    {
+      "url": "templates/default/04-night-1.html",
+      "name": "実装夜話　鳴らなかったアラート"
+    },
+    {
+      "url": "templates/default/05-night-2.html",
+      "name": "実装夜話　二重に走った夜間ジョブ"
+    },
+    {
+      "url": "templates/default/06-night-3.html",
+      "name": "実装夜話　ビルドが壊れた夜"
+    },
+    {
+      "url": "templates/default/07-night-4.html",
+      "name": "実装夜話　夜話のあとに"
+    },
+    {
+      "url": "templates/default/08-colophon.html",
+      "name": "実装夜話　奥付"
+    }
+  ],
+  "resources": [
+    "highlight.css",
+    "layout.css",
+    "templates/default/example.css",
+    "theme.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/appendix/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/basic.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/citation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/define.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/endnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/equation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/figure/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/footnote/external-links.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/footnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/listing/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/math/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/page/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/theme-okaidia.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/theme-prism.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/reset.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/section/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/sidenote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/table/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/theorem/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/toc/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/appendix/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/basic.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/citation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/endnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/equation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/figure/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/footnote/external-links.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/footnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/listing/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/math/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/page/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/theme-okaidia.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/theme-prism.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/reset.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/section/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/sidenote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/table/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/theorem/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/toc/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/theme.css"
+  ],
+  "links": []
+}

@@ -1,0 +1,154 @@
+/**
+ *  The basic stylesheet lays out `pre` and the monospace text through the
+ *  `--vs--pre-*` and `--vs--monospace-*` variables, so only what Prism adds is
+ *  set here, and a `--vs--pre-*` variable wins over its Prism counterpart.
+ *  `--vs-prism--block-code-padding` is a `padding` shorthand that cannot fall
+ *  back per axis, so its default takes the `--vs--pre-padding-*` instead.
+ *  `:where()` keeps the specificity of a plain `pre` or `code` selector, so a
+ *  theme's `pre {}` or `code {}` still wins.
+ */
+code,
+pre:where([class*='language-']) {
+  word-wrap: normal;
+}
+
+/* Code blocks */
+pre:where([class*='language-']) {
+  background: var(--vs--pre-background-color, var(--vs-prism--background));
+  border-radius: var(
+    --vs--pre-border-radius,
+    var(--vs-prism--block-code-border-radius)
+  );
+  color: var(--vs--pre-text-color, var(--vs-prism--text-color));
+  padding: var(--vs-prism--block-code-padding);
+  text-shadow: var(--vs-prism--text-shadow);
+}
+
+/* Inline code */
+:where(:not(pre)) > code {
+  & {
+    background: var(--vs-prism--background);
+    color: var(--vs-prism--text-color);
+    text-shadow: var(--vs-prism--text-shadow);
+  }
+  & {
+    padding: var(--vs-prism--inline-code-padding);
+    border-radius: var(--vs-prism--inline-code-border-radius);
+  }
+}
+
+@media print {
+  pre:where([class*='language-']) {
+    line-break: anywhere;
+  }
+
+  code:where([class*='language-']),
+  pre:where([class*='language-']) {
+    text-shadow: none;
+  }
+}
+
+.token {
+  &.bold {
+    font-weight: var(--vs--bold-font-weight, bold);
+  }
+  &.italic {
+    font-style: var(--vs--emphasis-font-style, italic);
+  }
+  &.entity {
+    cursor: help;
+  }
+}
+
+.token {
+  &.atrule {
+    color: var(--vs-prism--atrule-text-color);
+  }
+  &.attr-name {
+    color: var(--vs-prism--attr-name-text-color);
+  }
+  &.attr-value {
+    color: var(--vs-prism--attr-value-text-color);
+  }
+  &.boolean {
+    color: var(--vs-prism--boolean-text-color);
+  }
+  &.builtin {
+    color: var(--vs-prism--builtin-text-color);
+  }
+  &.cdata {
+    color: var(--vs-prism--cdata-text-color);
+  }
+  &.char {
+    color: var(--vs-prism--char-text-color);
+  }
+  &.class-name {
+    color: var(--vs-prism--class-name-text-color);
+  }
+  &.comment {
+    color: var(--vs-prism--comment-text-color);
+  }
+  &.constant {
+    color: var(--vs-prism--constant-text-color);
+  }
+  &.deleted {
+    color: var(--vs-prism--deleted-text-color);
+  }
+  &.doctype {
+    color: var(--vs-prism--doctype-text-color);
+  }
+  &.entity {
+    color: var(--vs-prism--entity-text-color);
+  }
+  &.function {
+    color: var(--vs-prism--function-text-color);
+  }
+  &.important {
+    color: var(--vs-prism--important-text-color);
+  }
+  &.inserted {
+    color: var(--vs-prism--inserted-text-color);
+  }
+  &.keyword {
+    color: var(--vs-prism--keyword-text-color);
+  }
+  &.namespace {
+    color: var(--vs-prism--namespace-text-color);
+  }
+  &.number {
+    color: var(--vs-prism--number-text-color);
+  }
+  &.operator {
+    color: var(--vs-prism--operator-text-color);
+  }
+  &.prolog {
+    color: var(--vs-prism--prolog-text-color);
+  }
+  &.property {
+    color: var(--vs-prism--property-text-color);
+  }
+  &.punctuation {
+    color: var(--vs-prism--punctuation-text-color);
+  }
+  &.regex {
+    color: var(--vs-prism--regex-text-color);
+  }
+  &.selector {
+    color: var(--vs-prism--selector-text-color);
+  }
+  &.string {
+    color: var(--vs-prism--string-text-color);
+  }
+  &.symbol {
+    color: var(--vs-prism--symbol-text-color);
+  }
+  &.tag {
+    color: var(--vs-prism--tag-text-color);
+  }
+  &.url {
+    color: var(--vs-prism--url-text-color);
+  }
+  &.variable {
+    color: var(--vs-prism--variable-text-color);
+  }
+}

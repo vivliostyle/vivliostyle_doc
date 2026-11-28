@@ -1,0 +1,129 @@
+{
+  "@context": [
+    "https://schema.org",
+    "https://www.w3.org/ns/pub-context"
+  ],
+  "type": "Book",
+  "conformsTo": "https://github.com/vivliostyle/vivliostyle-cli",
+  "name": "Alice’s Adventures in Wonderland",
+  "author": "Vivliostyle <mail@vivliostyle.org>",
+  "inLanguage": "en",
+  "dateModified": "2026-11-28T03:27:42.966Z",
+  "readingOrder": [
+    {
+      "url": "templates/alice/cover.html",
+      "name": "Cover"
+    },
+    {
+      "url": "templates/alice/copyright.html",
+      "name": "Copyright"
+    },
+    {
+      "url": "index.html",
+      "name": "Contents",
+      "rel": "contents",
+      "type": "LinkedResource"
+    },
+    {
+      "url": "templates/alice/ch01.html",
+      "name": "Down the Rabbit-Hole"
+    },
+    {
+      "url": "templates/alice/ch02.html",
+      "name": "The Pool of Tears"
+    },
+    {
+      "url": "templates/alice/ch03.html",
+      "name": "A Caucus-Race and a Long Tale"
+    },
+    {
+      "url": "templates/alice/ch04.html",
+      "name": "The Rabbit Sends in a Little Bill"
+    },
+    {
+      "url": "templates/alice/ch05.html",
+      "name": "Advice from a Caterpillar"
+    },
+    {
+      "url": "templates/alice/ch06.html",
+      "name": "Pig and Pepper"
+    },
+    {
+      "url": "templates/alice/ch07.html",
+      "name": "A Mad Tea-Party"
+    },
+    {
+      "url": "templates/alice/ch08.html",
+      "name": "The Queen’s Croquet-Ground"
+    },
+    {
+      "url": "templates/alice/ch09.html",
+      "name": "The Mock Turtle’s Story"
+    },
+    {
+      "url": "templates/alice/ch10.html",
+      "name": "The Lobster Quadrille"
+    },
+    {
+      "url": "templates/alice/ch11.html",
+      "name": "Who Stole the Tarts?"
+    },
+    {
+      "url": "templates/alice/ch12.html",
+      "name": "Alice’s Evidence"
+    },
+    {
+      "url": "templates/alice/contentinfo.html",
+      "name": "Content Info"
+    }
+  ],
+  "resources": [
+    "alice.css",
+    "fang.css",
+    "sherlock.css",
+    "theme.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/appendix/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/basic.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/citation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/define.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/endnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/equation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/figure/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/footnote/external-links.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/footnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/listing/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/math/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/page/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/theme-okaidia.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/prism/theme-prism.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/reset.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/section/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/sidenote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/table/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/theorem/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/css/toc/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/appendix/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/basic.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/citation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/endnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/equation/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/figure/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/footnote/external-links.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/footnote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/listing/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/math/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/page/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/theme-okaidia.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/prism/theme-prism.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/reset.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/section/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/sidenote/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/table/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/theorem/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/src/toc/index.css",
+    "themes/theme_modules/@vivliostyle/theme-base/theme.css"
+  ],
+  "links": []
+}

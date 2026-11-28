@@ -1,0 +1,95 @@
+a:is([data-ref='cite'], [role='doc-biblioref'])::before {
+  content: var(--vs-citation--call-content);
+  display: var(--vs-citation--call-display);
+}
+
+ol.cite-items,
+[role='doc-bibliography'] :is(ol, ul) {
+  border-block-end-color: var(
+    --vs-citation--items-border-color-block-end,
+    var(--vs-citation--items-border-color)
+  );
+  border-block-end-style: var(
+    --vs-citation--items-border-style-block-end,
+    var(--vs-citation--items-border-style, solid)
+  );
+  border-block-end-width: var(
+    --vs-citation--items-border-width-block-end,
+    var(--vs-citation--items-border-width, 0)
+  );
+  border-block-start-color: var(
+    --vs-citation--items-border-color-block-start,
+    var(--vs-citation--items-border-color)
+  );
+  border-block-start-style: var(
+    --vs-citation--items-border-style-block-start,
+    var(--vs-citation--items-border-style, solid)
+  );
+  border-block-start-width: var(
+    --vs-citation--items-border-width-block-start,
+    var(--vs-citation--items-border-width, 0)
+  );
+  border-inline-end-color: var(
+    --vs-citation--items-border-color-inline-end,
+    var(--vs-citation--items-border-color)
+  );
+  border-inline-end-style: var(
+    --vs-citation--items-border-style-inline-end,
+    var(--vs-citation--items-border-style, solid)
+  );
+  border-inline-end-width: var(
+    --vs-citation--items-border-width-inline-end,
+    var(--vs-citation--items-border-width, 0)
+  );
+  border-inline-start-color: var(
+    --vs-citation--items-border-color-inline-start,
+    var(--vs-citation--items-border-color)
+  );
+  border-inline-start-style: var(
+    --vs-citation--items-border-style-inline-start,
+    var(--vs-citation--items-border-style, solid)
+  );
+  border-inline-start-width: var(
+    --vs-citation--items-border-width-inline-start,
+    var(--vs-citation--items-border-width, 0)
+  );
+  color: var(--vs-citation--items-text-color);
+  font-size: var(--vs-citation--items-font-size);
+  hyphens: var(--vs-citation--items-hyphens);
+  line-height: var(--vs-citation--items-line-height);
+  margin-block: var(--vs-citation--items-margin-block);
+  padding-block: var(--vs-citation--items-padding-block);
+  padding-inline-start: var(--vs-citation--items-padding-inline-start);
+}
+
+ol.cite-items > li,
+[role='doc-bibliography'] li {
+  font-family: var(--vs-citation--item-font-family);
+  font-size: var(--vs-citation--item-font-size);
+  hyphens: var(--vs-citation--item-hyphens);
+  line-height: var(--vs-citation--item-line-height);
+  margin-block: var(--vs-citation--item-margin-block);
+  padding-inline-start: var(--vs-citation--item-padding-inline-start);
+  text-align: var(--vs-citation--item-text-align);
+  text-indent: var(--vs-citation--item-text-indent);
+}
+
+ol.cite-items > li::before,
+[role='doc-bibliography'] li::before {
+  color: var(--vs-citation--marker-text-color);
+  content: var(--vs-citation--marker-content);
+  display: var(--vs-citation--marker-display);
+  position: var(--vs-citation--marker-position, absolute);
+  inset-inline-start: var(--vs-citation--marker-inset-inline-start);
+  margin-inline: var(--vs-citation--marker-margin-inline);
+}
+
+ol.cite-items {
+  list-style: none;
+}
+
+ol.cite-items > li,
+[role='doc-bibliography'] li {
+  counter-increment: vs-counter-cite;
+  position: relative;
+}

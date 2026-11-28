@@ -1,0 +1,50 @@
+.sidenote {
+  break-inside: var(--vs-sidenote--break-inside);
+  clear: var(--vs-sidenote--clear);
+  color: var(--vs-sidenote--text-color);
+  float: var(--vs-sidenote--float);
+  font-family: var(--vs-sidenote--font-family);
+  font-size: var(--vs-sidenote--font-size);
+  inline-size: var(--vs-sidenote--size-inline);
+  line-height: var(--vs-sidenote--line-height);
+  margin-block: var(--vs-sidenote--margin-block);
+  margin-inline: var(--vs-sidenote--margin-inline);
+  padding-block: var(--vs-sidenote--padding-block);
+  padding-inline: var(--vs-sidenote--padding-inline);
+  text-align: var(--vs-sidenote--text-align);
+  text-indent: var(--vs-sidenote--text-indent);
+}
+
+.sidenote::before {
+  color: var(--vs-sidenote--marker-text-color);
+  content: var(--vs-sidenote--marker-content);
+  font-family: var(--vs-sidenote--marker-font-family);
+  font-size: var(--vs-sidenote--marker-font-size);
+  font-weight: var(--vs-sidenote--marker-font-weight);
+  margin-inline: var(--vs-sidenote--marker-margin-inline);
+  text-combine-upright: var(--vs-sidenote--marker-text-combine-upright);
+  text-orientation: var(--vs-sidenote--marker-text-orientation);
+  vertical-align: var(--vs-sidenote--marker-vertical-align);
+}
+
+a[data-ref='sidenote']::before {
+  color: var(--vs-sidenote--call-text-color);
+  content: var(--vs-sidenote--call-content);
+  font-family: var(--vs-sidenote--call-font-family);
+  font-size: var(--vs-sidenote--call-font-size);
+  font-weight: var(--vs-sidenote--call-font-weight);
+  line-height: var(--vs-sidenote--call-line-height);
+  margin-inline: var(--vs-sidenote--call-margin-inline);
+  text-combine-upright: var(--vs-sidenote--call-text-combine-upright);
+  text-orientation: var(--vs-sidenote--call-text-orientation);
+  vertical-align: var(--vs-sidenote--call-vertical-align);
+  inset-block-start: var(--vs-sidenote--call-inset-block-start);
+}
+
+.sidenote {
+  counter-increment: vs-counter-sidenote;
+}
+
+a[data-ref='sidenote']::before {
+  position: relative;
+}

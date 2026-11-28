@@ -1,0 +1,16 @@
+a[data-ref='lst']::before {
+  content: var(--vs-listing--call-content);
+  display: var(--vs-listing--call-display);
+}
+
+figure:where(.lst, :has(> pre)) figcaption::before,
+.lst-caption::before {
+  content: var(--vs-listing--marker-content);
+  display: var(--vs-listing--marker-display);
+  margin-inline: var(--vs-listing--marker-margin-inline);
+}
+
+figure:where(.lst, :has(> pre)),
+.lst-caption {
+  counter-increment: vs-counter-lst;
+}

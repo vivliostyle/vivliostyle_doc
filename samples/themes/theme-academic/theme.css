@@ -1,0 +1,171 @@
+@import 'themes/theme_modules/@vivliostyle/theme-base/theme.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/appendix/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/citation/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/endnote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/equation/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/figure/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/footnote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/listing/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/math/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/page/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/section/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/sidenote/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/table/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/theorem/index.css';
+@import 'themes/theme_modules/@vivliostyle/theme-base/css/toc/index.css';
+
+/**
+ * Theme variables
+ */
+:root {
+  --vs-theme-academic--frame-border: var(--vs-border-width) solid;
+  --vs-theme-academic--frame-box-decoration-break: slice;
+  --vs-theme-academic--frame-margin-block: var(--vs-spacing-rlh);
+  --vs-theme-academic--frame-margin-inline: 0;
+  --vs-theme-academic--frame-padding: 1rem;
+}
+
+:root {
+  --vs-font-family: 'Hiragino Mincho ProN', serif;
+  --vs-font-size: 10pt;
+  --vs-line-height: 1.8;
+  --vs-text-align: justify;
+  --vs-widows-orphans: 2;
+
+  --vs--heading-font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  --vs--heading-margin-block: 0;
+  --vs--monospace-font-family:
+    Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  --vs--h1-font-size: 2em;
+  --vs--h1-margin-block: 0.8rem 0.4rem;
+  --vs--h1-text-align: center;
+  --vs--h2-font-size: 1.4em;
+  --vs--h2-margin-block: 0.8rem 0.4rem;
+  --vs--h3-font-size: 1.2em;
+  --vs--h3-margin-block: 0.4rem 0.2rem;
+  --vs--h4-font-size: 1em;
+  --vs--h4-margin-block: 0.4rem 0.2rem;
+  --vs--p-margin-block: 0;
+  --vs--p-margin-block: 0;
+  --vs--p-text-indent: 1em;
+  --vs--figure-item-max-size-block: 8cm;
+  --vs--figure-item-max-size-inline: 10cm;
+  --vs--figcaption-margin-block: 0;
+  --vs--table-border-width-cell: 0;
+  --vs--table-border-width-inline-start: 0;
+  --vs--table-border-width-inline-end: 0;
+  --vs--table-border-width-thead-inner: var(--vs--table-border-width);
+  --vs--table-border-width-tfoot-inner: var(--vs--table-border-width);
+  --vs--table-cell-padding-block: 0;
+  --vs--table-cell-padding-inline: 0.5rem;
+
+  --vs-page--margin-top: 25mm;
+  --vs-page--margin-bottom: 25mm;
+  --vs-page--margin-left: 20mm;
+  --vs-page--margin-right: 20mm;
+  --vs-page--mbox-bottom-center-content: counter(page);
+  --vs-page--mbox-top-left-content: env(pub-title);
+
+  --vs-figure--marker-content: 'Figure '
+    counter(vs-counter-fig, var(--vs-counter-style));
+  --vs-table--marker-content: 'Table '
+    counter(vs-counter-tbl, var(--vs-counter-style));
+  --vs-citation--marker-margin-inline: 0 1rem;
+  --vs-equation--marker-margin-inline: 0 1rem;
+  --vs-figure--marker-margin-inline: 0 1rem;
+  --vs-listing--marker-margin-inline: 0 1rem;
+  --vs-table--marker-margin-inline: 0 1rem;
+  --vs-theorem--marker-margin-inline: 0 1rem;
+
+  --vs-section--marker-display: inline;
+  --vs-section--h1-marker-display: none;
+  --vs-section--h2-marker-content: counter(vs-counter-sec-h2);
+  --vs-section--h3-marker-content: counter(vs-counter-sec-h2) '.'
+    counter(vs-counter-sec-h3);
+  --vs-section--h4-marker-content: counter(vs-counter-sec-h2) '.'
+    counter(vs-counter-sec-h3) '.' counter(vs-counter-sec-h4);
+  --vs-section--h5-marker-content: counter(vs-counter-sec-h2) '.'
+    counter(vs-counter-sec-h3) '.' counter(vs-counter-sec-h4) '.'
+    counter(vs-counter-sec-h5);
+  --vs-section--h6-marker-content: counter(vs-counter-sec-h2) '.'
+    counter(vs-counter-sec-h3) '.' counter(vs-counter-sec-h4) '.'
+    counter(vs-counter-sec-h5) '.' counter(vs-counter-sec-h6);
+}
+
+:root:lang(ja) {
+  --vs-figure--marker-content: '図 '
+    counter(vs-counter-fig, var(--vs-counter-style));
+  --vs-table--marker-content: '表 '
+    counter(vs-counter-tbl, var(--vs-counter-style));
+}
+
+@media screen {
+  body {
+    max-inline-size: 50rem;
+    margin: 2rem auto 2rem;
+    padding: 0 var(--vs-spacing-inline-indent);
+  }
+}
+
+/* ----------
+ * Title
+ * ----------
+ */
+
+.author ul {
+  list-style: none;
+  text-align: right;
+  margin-block: var(--vs-spacing-rlh);
+  padding: 0;
+}
+
+/* ----------
+ * Cover
+ * ----------
+ */
+
+.cover,
+section:has(> .cover:first-child) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cover h1,
+section:has(> .cover:first-child) h1 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cover .author ul,
+section:has(> .cover:first-child) .author ul {
+  text-align: center;
+}
+
+@page cover {
+  .cover:not(h1),
+  section:has(> .cover:first-child) {
+    height: 100vh;
+  }
+}
+
+/* ----------
+ * Frame
+ * ----------
+ */
+
+.frame {
+  --vs--blockquote-margin-block: 0;
+  --vs--blockquote-margin-inline: 0;
+  --vs--figure-margin-block: 0;
+  --vs--figure-margin-inline: 0;
+  --vs--pre-margin-block: 0;
+  --vs--pre-margin-inline: 0;
+  border: var(--vs-theme-academic--frame-border);
+  box-decoration-break: var(--vs-theme-academic--frame-box-decoration-break);
+  margin-block: var(--vs-theme-academic--frame-margin-block);
+  margin-inline: var(--vs-theme-academic--frame-margin-inline);
+  padding: var(--vs-theme-academic--frame-padding);
+}

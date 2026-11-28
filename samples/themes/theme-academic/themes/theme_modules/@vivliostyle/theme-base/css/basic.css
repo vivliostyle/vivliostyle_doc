@@ -1,0 +1,1775 @@
+*,
+*::before,
+*::after {
+  border-color: var(--vs-color-border);
+}
+
+html {
+  background-color: var(--vs-color-background);
+  color: var(--vs-color-foreground);
+  font-family: var(--vs-font-family);
+  font-weight: var(--vs-font-weight);
+}
+
+html {
+  column-fill: var(--vs-column-fill);
+  column-gap: var(--vs-column-gap);
+  column-rule-color: var(--vs-column-rule-color);
+  column-rule-style: var(--vs-column-rule-style);
+  column-rule-width: var(--vs-column-rule-width);
+  columns: var(--vs-columns);
+  font-feature-settings: var(--vs-font-feature-settings);
+  font-kerning: var(--vs-font-kerning);
+  font-size: var(--vs-font-size);
+  font-stretch: var(--vs-font-stretch);
+  font-style: var(--vs-font-style);
+  font-synthesis: var(--vs-font-synthesis);
+  font-variant: var(--vs-font-variant);
+  font-variant-numeric: var(--vs-font-variant-numeric);
+  font-variation-settings: var(--vs-font-variation-settings);
+  hanging-punctuation: var(--vs-hanging-punctuation);
+  hyphens: var(--vs-hyphens);
+  letter-spacing: var(--vs-letter-spacing);
+  line-break: var(--vs-line-break);
+  line-height: var(--vs-line-height);
+  orphans: var(--vs-orphans);
+  overflow-wrap: var(--vs-overflow-wrap);
+  tab-size: var(--vs-tab-size);
+  text-align: var(--vs-text-align);
+  text-orientation: var(--vs-text-orientation);
+  text-spacing: var(--vs-text-spacing);
+  text-underline-offset: var(--vs-text-underline-offset);
+  text-underline-position: var(--vs-text-underline-position);
+  word-break: var(--vs-word-break);
+  word-spacing: var(--vs-word-spacing);
+  widows: var(--vs-widows);
+  writing-mode: var(--vs-writing-mode);
+}
+
+body {
+  counter-reset: var(--vs-figure--root-counter-reset,)
+    var(--vs-table--root-counter-reset,) var(--vs-listing--root-counter-reset,)
+    var(--vs-citation--root-counter-reset,)
+    var(--vs-equation--root-counter-reset,)
+    var(--vs-theorem--root-counter-reset,)
+    var(--vs-appendix--root-counter-reset,)
+    var(--vs-endnote--root-counter-reset,)
+    var(--vs-footnote--root-counter-reset,)
+    var(--vs-sidenote--root-counter-reset,)
+    var(--vs-section--root-counter-reset,)
+    var(--vs-document-root-counter-reset,);
+}
+
+/**
+ *  The code of a code block takes its typography from the enclosing `pre`, so
+ *  that a relative `--vs--monospace-font-size` is not applied twice and the
+ *  `--vs--pre-*` variables reach the code text. `:where()` keeps the
+ *  specificity of a plain `code` selector, so a theme's `code {}` still wins.
+ */
+:where(:not(pre)) > code,
+kbd,
+pre,
+samp {
+  font-family: var(--vs--monospace-font-family);
+  font-feature-settings: var(--vs--monospace-font-feature-settings);
+  font-kerning: var(--vs--monospace-font-kerning);
+  font-size: var(--vs--monospace-font-size);
+  font-stretch: var(--vs--monospace-font-stretch);
+  font-variant: var(--vs--monospace-font-variant);
+  font-variant-ligatures: var(--vs--monospace-font-variant-ligatures);
+  font-variation-settings: var(--vs--monospace-font-variation-settings);
+  font-weight: var(--vs--monospace-font-weight);
+  hyphens: var(--vs--monospace-hyphens);
+  letter-spacing: var(--vs--monospace-letter-spacing);
+  line-height: var(--vs--monospace-line-height);
+  text-spacing: var(--vs--monospace-text-spacing);
+  word-break: var(--vs--monospace-word-break);
+  word-spacing: var(--vs--monospace-word-spacing);
+}
+
+/* The UA stylesheets set these on `code`, which would block the inheritance. */
+:where(pre) > code {
+  font-family: inherit;
+  hanging-punctuation: inherit;
+  text-spacing: inherit;
+}
+
+h1 {
+  & {
+    font-size: var(--vs--h1-font-size);
+    string-set: var(--vs--h1-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h1-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h1-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h1-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h1-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h1-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h1-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h1-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h1-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h1-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h1-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h1-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h1-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h1-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h1-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h1-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h1-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h1-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h1-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h1-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h1-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h1-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h1-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h1-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h1-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h1-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h1-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h1-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h1-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h1-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h1-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h1-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h1-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h1-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h1-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h1-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h1-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h1-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h1-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h1-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h1-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h1-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h1-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h1-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h1-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h1-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h1-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h1-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h1-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h1-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+h2 {
+  & {
+    font-size: var(--vs--h2-font-size);
+    string-set: var(--vs--h2-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h2-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h2-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h2-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h2-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h2-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h2-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h2-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h2-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h2-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h2-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h2-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h2-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h2-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h2-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h2-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h2-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h2-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h2-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h2-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h2-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h2-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h2-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h2-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h2-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h2-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h2-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h2-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h2-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h2-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h2-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h2-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h2-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h2-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h2-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h2-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h2-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h2-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h2-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h2-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h2-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h2-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h2-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h2-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h2-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h2-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h2-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h2-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h2-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h2-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+h3 {
+  & {
+    font-size: var(--vs--h3-font-size);
+    string-set: var(--vs--h3-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h3-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h3-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h3-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h3-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h3-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h3-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h3-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h3-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h3-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h3-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h3-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h3-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h3-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h3-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h3-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h3-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h3-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h3-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h3-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h3-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h3-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h3-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h3-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h3-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h3-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h3-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h3-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h3-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h3-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h3-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h3-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h3-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h3-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h3-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h3-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h3-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h3-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h3-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h3-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h3-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h3-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h3-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h3-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h3-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h3-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h3-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h3-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h3-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h3-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+h4 {
+  & {
+    font-size: var(--vs--h4-font-size);
+    string-set: var(--vs--h4-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h4-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h4-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h4-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h4-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h4-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h4-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h4-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h4-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h4-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h4-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h4-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h4-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h4-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h4-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h4-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h4-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h4-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h4-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h4-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h4-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h4-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h4-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h4-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h4-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h4-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h4-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h4-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h4-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h4-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h4-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h4-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h4-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h4-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h4-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h4-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h4-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h4-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h4-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h4-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h4-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h4-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h4-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h4-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h4-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h4-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h4-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h4-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h4-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h4-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+h5 {
+  & {
+    font-size: var(--vs--h5-font-size);
+    string-set: var(--vs--h5-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h5-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h5-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h5-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h5-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h5-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h5-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h5-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h5-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h5-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h5-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h5-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h5-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h5-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h5-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h5-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h5-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h5-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h5-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h5-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h5-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h5-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h5-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h5-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h5-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h5-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h5-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h5-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h5-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h5-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h5-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h5-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h5-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h5-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h5-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h5-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h5-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h5-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h5-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h5-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h5-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h5-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h5-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h5-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h5-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h5-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h5-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h5-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h5-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h5-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+h6 {
+  & {
+    font-size: var(--vs--h6-font-size);
+    string-set: var(--vs--h6-string-set);
+  }
+  & {
+    background-color: var(
+      --vs--h6-background-color,
+      var(--vs--heading-background-color)
+    );
+    border-block-end-color: var(
+      --vs--h6-border-color-block-end,
+      var(
+        --vs--heading-border-color-block-end,
+        var(--vs--h6-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-end-style: var(
+      --vs--h6-border-style-block-end,
+      var(
+        --vs--heading-border-style-block-end,
+        var(--vs--h6-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-end-width: var(
+      --vs--h6-border-width-block-end,
+      var(
+        --vs--heading-border-width-block-end,
+        var(--vs--h6-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-block-start-color: var(
+      --vs--h6-border-color-block-start,
+      var(
+        --vs--heading-border-color-block-start,
+        var(--vs--h6-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-block-start-style: var(
+      --vs--h6-border-style-block-start,
+      var(
+        --vs--heading-border-style-block-start,
+        var(--vs--h6-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-block-start-width: var(
+      --vs--h6-border-width-block-start,
+      var(
+        --vs--heading-border-width-block-start,
+        var(--vs--h6-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-end-color: var(
+      --vs--h6-border-color-inline-end,
+      var(
+        --vs--heading-border-color-inline-end,
+        var(--vs--h6-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-end-style: var(
+      --vs--h6-border-style-inline-end,
+      var(
+        --vs--heading-border-style-inline-end,
+        var(--vs--h6-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-end-width: var(
+      --vs--h6-border-width-inline-end,
+      var(
+        --vs--heading-border-width-inline-end,
+        var(--vs--h6-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    border-inline-start-color: var(
+      --vs--h6-border-color-inline-start,
+      var(
+        --vs--heading-border-color-inline-start,
+        var(--vs--h6-border-color, var(--vs--heading-border-color))
+      )
+    );
+    border-inline-start-style: var(
+      --vs--h6-border-style-inline-start,
+      var(
+        --vs--heading-border-style-inline-start,
+        var(--vs--h6-border-style, var(--vs--heading-border-style, solid))
+      )
+    );
+    border-inline-start-width: var(
+      --vs--h6-border-width-inline-start,
+      var(
+        --vs--heading-border-width-inline-start,
+        var(--vs--h6-border-width, var(--vs--heading-border-width, 0))
+      )
+    );
+    break-after: var(--vs--h6-break-after, var(--vs--heading-break-after));
+    break-inside: var(--vs--h6-break-inside, var(--vs--heading-break-inside));
+    color: var(--vs--h6-text-color, var(--vs--heading-text-color));
+    font-family: var(--vs--h6-font-family, var(--vs--heading-font-family));
+    font-feature-settings: var(
+      --vs--h6-font-feature-settings,
+      var(--vs--heading-font-feature-settings)
+    );
+    font-kerning: var(--vs--h6-font-kerning, var(--vs--heading-font-kerning));
+    font-stretch: var(--vs--h6-font-stretch, var(--vs--heading-font-stretch));
+    font-style: var(--vs--h6-font-style, var(--vs--heading-font-style));
+    font-variant: var(--vs--h6-font-variant, var(--vs--heading-font-variant));
+    font-variation-settings: var(
+      --vs--h6-font-variation-settings,
+      var(--vs--heading-font-variation-settings)
+    );
+    font-weight: var(--vs--h6-font-weight, var(--vs--heading-font-weight));
+    hyphens: var(--vs--h6-hyphens, var(--vs--heading-hyphens));
+    letter-spacing: var(
+      --vs--h6-letter-spacing,
+      var(--vs--heading-letter-spacing)
+    );
+    line-height: var(--vs--h6-line-height, var(--vs--heading-line-height));
+    margin-block: var(--vs--h6-margin-block, var(--vs--heading-margin-block));
+    margin-inline: var(
+      --vs--h6-margin-inline,
+      var(--vs--heading-margin-inline)
+    );
+    padding-block: var(
+      --vs--h6-padding-block,
+      var(--vs--heading-padding-block)
+    );
+    padding-inline: var(
+      --vs--h6-padding-inline,
+      var(--vs--heading-padding-inline)
+    );
+    text-align: var(--vs--h6-text-align, var(--vs--heading-text-align));
+    text-indent: var(--vs--h6-text-indent, var(--vs--heading-text-indent));
+    text-spacing: var(--vs--h6-text-spacing, var(--vs--heading-text-spacing));
+    text-transform: var(
+      --vs--h6-text-transform,
+      var(--vs--heading-text-transform)
+    );
+    word-break: var(--vs--h6-word-break, var(--vs--heading-word-break));
+    word-spacing: var(--vs--h6-word-spacing, var(--vs--heading-word-spacing));
+  }
+}
+
+b,
+strong {
+  color: var(--vs--bold-text-color);
+  font-family: var(--vs--bold-font-family);
+  font-feature-settings: var(--vs--bold-font-feature-settings);
+  font-kerning: var(--vs--bold-font-kerning);
+  font-size: var(--vs--bold-font-size);
+  font-stretch: var(--vs--bold-font-stretch);
+  font-variant: var(--vs--bold-font-variant);
+  font-variation-settings: var(--vs--bold-font-variation-settings);
+  font-weight: var(--vs--bold-font-weight);
+  line-height: var(--vs--bold-line-height);
+  margin-inline: var(--vs--bold-margin-inline);
+  vertical-align: var(--vs--bold-vertical-align);
+}
+
+del {
+  text-decoration: var(--vs--del-text-decoration);
+}
+
+em {
+  font-family: var(--vs--emphasis-font-family);
+  font-feature-settings: var(--vs--emphasis-font-feature-settings);
+  font-kerning: var(--vs--emphasis-font-kerning);
+  font-size: var(--vs--emphasis-font-size);
+  font-style: var(--vs--emphasis-font-style);
+  font-stretch: var(--vs--emphasis-font-stretch);
+  font-variant: var(--vs--emphasis-font-variant);
+  font-variation-settings: var(--vs--emphasis-font-variation-settings);
+  font-weight: var(--vs--emphasis-font-weight);
+  vertical-align: var(--vs--emphasis-vertical-align);
+}
+
+:is(b, strong) em {
+  & {
+    vertical-align: var(--vs--bold-emphasis-vertical-align, unset);
+  }
+  & {
+    font-family: var(
+      --vs--bold-emphasis-font-family,
+      var(--vs--emphasis-font-family)
+    );
+    font-feature-settings: var(
+      --vs--bold-emphasis-font-feature-settings,
+      var(--vs--emphasis-font-feature-settings)
+    );
+    font-kerning: var(
+      --vs--bold-emphasis-font-kerning,
+      var(--vs--emphasis-font-kerning)
+    );
+    font-size: var(
+      --vs--bold-emphasis-font-size,
+      var(--vs--emphasis-font-size)
+    );
+    font-stretch: var(
+      --vs--bold-emphasis-font-stretch,
+      var(--vs--emphasis-font-stretch)
+    );
+    font-variant: var(
+      --vs--bold-emphasis-font-variant,
+      var(--vs--emphasis-font-variant)
+    );
+    font-variation-settings: var(
+      --vs--bold-emphasis-font-variation-settings,
+      var(--vs--emphasis-font-variation-settings)
+    );
+    font-weight: var(
+      --vs--bold-emphasis-font-weight,
+      var(--vs--emphasis-font-weight)
+    );
+  }
+}
+
+em :is(b, strong) {
+  & {
+    vertical-align: var(--vs--bold-emphasis-vertical-align, unset);
+  }
+  & {
+    font-family: var(
+      --vs--bold-emphasis-font-family,
+      var(--vs--bold-font-family)
+    );
+    font-feature-settings: var(
+      --vs--bold-emphasis-font-feature-settings,
+      var(--vs--bold-font-feature-settings)
+    );
+    font-kerning: var(
+      --vs--bold-emphasis-font-kerning,
+      var(--vs--bold-font-kerning)
+    );
+    font-size: var(--vs--bold-emphasis-font-size, var(--vs--bold-font-size));
+    font-stretch: var(
+      --vs--bold-emphasis-font-stretch,
+      var(--vs--bold-font-stretch)
+    );
+    font-variant: var(
+      --vs--bold-emphasis-font-variant,
+      var(--vs--bold-font-variant)
+    );
+    font-variation-settings: var(
+      --vs--bold-emphasis-font-variation-settings,
+      var(--vs--bold-font-variation-settings)
+    );
+    font-weight: var(
+      --vs--bold-emphasis-font-weight,
+      var(--vs--bold-font-weight)
+    );
+  }
+}
+
+cite {
+  font-family: var(--vs--cite-font-family);
+  font-size: var(--vs--cite-font-size);
+  font-style: var(--vs--cite-font-style);
+}
+
+big {
+  font-size: var(--vs--big-font-size);
+  vertical-align: var(--vs--big-vertical-align);
+}
+
+small {
+  font-size: var(--vs--small-font-size);
+  vertical-align: var(--vs--small-vertical-align);
+}
+
+sub {
+  color: var(--vs--sub-text-color);
+  font-family: var(--vs--sub-font-family);
+  font-size: var(--vs--sub-font-size);
+  font-weight: var(--vs--sub-font-weight);
+  inset-block-end: var(--vs--sub-inset-block-end);
+  letter-spacing: var(--vs--sub-letter-spacing);
+  line-height: var(--vs--sub-line-height);
+  margin-inline: var(--vs--sub-margin-inline);
+  text-combine-upright: var(--vs--sub-text-combine-upright);
+  vertical-align: var(--vs--sub-vertical-align);
+}
+
+sup {
+  color: var(--vs--sup-text-color);
+  font-family: var(--vs--sup-font-family);
+  font-size: var(--vs--sup-font-size);
+  font-weight: var(--vs--sup-font-weight);
+  inset-block-start: var(--vs--sup-inset-block-start);
+  letter-spacing: var(--vs--sup-letter-spacing);
+  line-height: var(--vs--sup-line-height);
+  margin-inline: var(--vs--sup-margin-inline);
+  text-combine-upright: var(--vs--sup-text-combine-upright);
+  vertical-align: var(--vs--sup-vertical-align);
+}
+
+ruby {
+  ruby-align: var(--vs--ruby-ruby-align);
+  ruby-position: var(--vs--ruby-ruby-position);
+}
+
+rt {
+  color: var(--vs--rt-text-color);
+  font-family: var(--vs--rt-font-family);
+  font-size: var(--vs--rt-font-size);
+  font-weight: var(--vs--rt-font-weight);
+  letter-spacing: var(--vs--rt-letter-spacing);
+  line-height: var(--vs--rt-line-height);
+}
+
+hr {
+  border-block-start-style: var(--vs--hr-border-style-block-start, solid);
+  border-block-start-width: var(--vs--hr-border-width-block-start, 0);
+  border-color: var(--vs--hr-border-color);
+  inline-size: var(--vs--hr-size-inline);
+  margin-block: var(--vs--hr-margin-block);
+  margin-inline: var(--vs--hr-margin-inline);
+}
+
+a {
+  color: var(--vs--anchor-text-color);
+  text-decoration: var(--vs--anchor-text-decoration);
+}
+
+a[data-ref] {
+  color: var(--vs--crossref-call-text-color, var(--vs--anchor-text-color));
+  text-decoration: var(
+    --vs--crossref-call-text-decoration,
+    var(--vs--anchor-text-decoration)
+  );
+  margin-inline: var(--vs--crossref-call-margin-inline);
+}
+
+img {
+  image-resolution: var(--vs--img-image-resolution);
+}
+
+p {
+  font-size: var(--vs--p-font-size);
+  hanging-punctuation: var(--vs--p-hanging-punctuation);
+  hyphens: var(--vs--p-hyphens);
+  letter-spacing: var(--vs--p-letter-spacing);
+  line-height: var(--vs--p-line-height);
+  margin-block: var(--vs--p-margin-block);
+  margin-inline: var(--vs--p-margin-inline);
+  padding-block: var(--vs--p-padding-block);
+  padding-inline: var(--vs--p-padding-inline);
+  text-align: var(--vs--p-text-align);
+  text-indent: var(--vs--p-text-indent);
+  text-spacing: var(--vs--p-text-spacing);
+  word-break: var(--vs--p-word-break);
+  word-spacing: var(--vs--p-word-spacing);
+}
+
+/**
+ *  A paragraph that opens a block is conventionally set without the indent the
+ *  following ones get. Falls back to the common indent, so the distinction only
+ *  appears once `--vs--p-first-text-indent` is set.
+ */
+:is(h1, h2, h3, h4, h5, h6, figure, blockquote, pre, table) + p,
+p:first-child {
+  text-indent: var(--vs--p-first-text-indent, var(--vs--p-text-indent));
+}
+
+blockquote {
+  background-color: var(--vs--blockquote-background-color);
+  border-block-end-color: var(
+    --vs--blockquote-border-color-block-end,
+    var(--vs--blockquote-border-color)
+  );
+  border-block-end-style: var(
+    --vs--blockquote-border-style-block-end,
+    var(--vs--blockquote-border-style, solid)
+  );
+  border-block-end-width: var(
+    --vs--blockquote-border-width-block-end,
+    var(--vs--blockquote-border-width, 0)
+  );
+  border-block-start-color: var(
+    --vs--blockquote-border-color-block-start,
+    var(--vs--blockquote-border-color)
+  );
+  border-block-start-style: var(
+    --vs--blockquote-border-style-block-start,
+    var(--vs--blockquote-border-style, solid)
+  );
+  border-block-start-width: var(
+    --vs--blockquote-border-width-block-start,
+    var(--vs--blockquote-border-width, 0)
+  );
+  border-inline-end-color: var(
+    --vs--blockquote-border-color-inline-end,
+    var(--vs--blockquote-border-color)
+  );
+  border-inline-end-style: var(
+    --vs--blockquote-border-style-inline-end,
+    var(--vs--blockquote-border-style, solid)
+  );
+  border-inline-end-width: var(
+    --vs--blockquote-border-width-inline-end,
+    var(--vs--blockquote-border-width, 0)
+  );
+  border-inline-start-color: var(
+    --vs--blockquote-border-color-inline-start,
+    var(--vs--blockquote-border-color)
+  );
+  border-inline-start-style: var(
+    --vs--blockquote-border-style-inline-start,
+    var(--vs--blockquote-border-style, solid)
+  );
+  border-inline-start-width: var(
+    --vs--blockquote-border-width-inline-start,
+    var(--vs--blockquote-border-width, 0)
+  );
+  border-radius: var(--vs--blockquote-border-radius);
+  break-inside: var(--vs--blockquote-break-inside);
+  color: var(--vs--blockquote-text-color);
+  font-family: var(--vs--blockquote-font-family);
+  font-size: var(--vs--blockquote-font-size);
+  line-height: var(--vs--blockquote-line-height);
+  margin-block: var(--vs--blockquote-margin-block);
+  margin-inline: var(--vs--blockquote-margin-inline);
+  padding-block: var(--vs--blockquote-padding-block);
+  padding-inline: var(--vs--blockquote-padding-inline);
+  text-align: var(--vs--blockquote-text-align);
+  writing-mode: var(--vs--blockquote-writing-mode);
+}
+
+blockquote p {
+  margin-block: var(--vs--blockquote-p-margin-block, var(--vs--p-margin-block));
+  text-align: var(--vs--blockquote-p-text-align, var(--vs--p-text-align));
+  text-indent: var(--vs--blockquote-p-text-indent, var(--vs--p-text-indent));
+}
+
+figure {
+  align-items: var(--vs--figure-align-items);
+  break-inside: var(--vs--figure-break-inside);
+  display: var(--vs--figure-display, block);
+  flex-direction: var(--vs--figure-flex-direction);
+  gap: var(--vs--figure-gap);
+  margin-block: var(--vs--figure-margin-block);
+  margin-inline: var(--vs--figure-margin-inline);
+  text-align: var(--vs--figure-text-align);
+  writing-mode: var(--vs--figure-writing-mode);
+}
+
+/**
+ *  Only replaced content is sized here. A `pre`, `div` or `table` placed in a
+ *  figure keeps whatever size its own rules give it.
+ */
+figure > :is(img, picture, svg, video, canvas),
+figure > picture > img {
+  inline-size: var(--vs--figure-item-size-inline);
+  max-block-size: var(--vs--figure-item-max-size-block);
+  max-inline-size: var(--vs--figure-item-max-size-inline);
+  padding-inline: var(--vs--figure-item-padding-inline);
+}
+
+figure img {
+  object-fit: contain;
+}
+
+figure table {
+  margin-block: var(--vs--figure-table-margin-block);
+  margin-inline: var(--vs--figure-table-margin-inline);
+}
+
+figcaption {
+  break-inside: var(--vs--figcaption-break-inside);
+  color: var(--vs--figcaption-text-color);
+  display: var(--vs--figcaption-display, block);
+  font-family: var(--vs--figcaption-font-family);
+  font-size: var(--vs--figcaption-font-size);
+  font-style: var(--vs--figcaption-font-style);
+  font-weight: var(--vs--figcaption-font-weight);
+  letter-spacing: var(--vs--figcaption-letter-spacing);
+  line-height: var(--vs--figcaption-line-height);
+  margin-block: var(--vs--figcaption-margin-block);
+  margin-inline: var(--vs--figcaption-margin-inline);
+  order: var(--vs--figcaption-order);
+  text-align: var(--vs--figcaption-text-align);
+  text-indent: var(--vs--figcaption-text-indent);
+  text-transform: var(--vs--figcaption-text-transform);
+  writing-mode: var(--vs--figcaption-writing-mode);
+}
+
+/*
+ * Caption paragraph
+ * VFM only processes math written as a paragraph, so a raw-HTML <figcaption>
+ * holds a <p> that would push the caption text below the generated number.
+ * Only a lone paragraph is laid inline; a multi-paragraph caption keeps its
+ * block layout.
+ */
+figcaption > p:only-child {
+  display: var(--vs--figcaption-p-display, inline);
+}
+
+caption {
+  display: var(--vs--caption-display, table-caption);
+}
+
+caption {
+  break-inside: var(
+    --vs--caption-break-inside,
+    var(--vs--figcaption-break-inside)
+  );
+  color: var(--vs--caption-text-color, var(--vs--figcaption-text-color));
+  font-family: var(
+    --vs--caption-font-family,
+    var(--vs--figcaption-font-family)
+  );
+  font-size: var(--vs--caption-font-size, var(--vs--figcaption-font-size));
+  font-style: var(--vs--caption-font-style, var(--vs--figcaption-font-style));
+  font-weight: var(
+    --vs--caption-font-weight,
+    var(--vs--figcaption-font-weight)
+  );
+  letter-spacing: var(
+    --vs--caption-letter-spacing,
+    var(--vs--figcaption-letter-spacing)
+  );
+  line-height: var(
+    --vs--caption-line-height,
+    var(--vs--figcaption-line-height)
+  );
+  margin-block: var(
+    --vs--caption-margin-block,
+    var(--vs--figcaption-margin-block)
+  );
+  margin-inline: var(
+    --vs--caption-margin-inline,
+    var(--vs--figcaption-margin-inline)
+  );
+  text-align: var(--vs--caption-text-align, var(--vs--figcaption-text-align));
+  text-indent: var(
+    --vs--caption-text-indent,
+    var(--vs--figcaption-text-indent)
+  );
+  text-transform: var(
+    --vs--caption-text-transform,
+    var(--vs--figcaption-text-transform)
+  );
+  writing-mode: var(
+    --vs--caption-writing-mode,
+    var(--vs--figcaption-writing-mode)
+  );
+}
+
+ul,
+ol {
+  margin-block: var(--vs--lists-margin-block);
+  margin-inline: var(--vs--lists-margin-inline);
+}
+
+dl {
+  margin-block: var(--vs--dl-margin-block, var(--vs--lists-margin-block));
+  margin-inline: var(--vs--dl-margin-inline, var(--vs--lists-margin-inline));
+}
+
+:is(ul, ol) :is(ul, ol),
+dl dl {
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+ul {
+  & {
+    list-style-type: var(--vs--ul-list-style-type);
+  }
+  & {
+    list-style-position: var(
+      --vs--ul-list-style-position,
+      var(--vs--lists-list-style-position)
+    );
+    padding-inline-start: var(
+      --vs--ul-padding-inline-start,
+      var(--vs--lists-padding-inline-start)
+    );
+    text-align: var(--vs--ul-text-align, var(--vs--lists-text-align));
+    text-indent: var(--vs--ul-text-indent, var(--vs--lists-text-indent));
+  }
+}
+
+ol {
+  & {
+    list-style-type: var(--vs--ol-list-style-type);
+  }
+  & {
+    list-style-position: var(
+      --vs--ol-list-style-position,
+      var(--vs--lists-list-style-position)
+    );
+    padding-inline-start: var(
+      --vs--ol-padding-inline-start,
+      var(--vs--lists-padding-inline-start)
+    );
+    text-align: var(--vs--ol-text-align, var(--vs--lists-text-align));
+    text-indent: var(--vs--ol-text-indent, var(--vs--lists-text-indent));
+  }
+}
+
+li {
+  break-inside: var(--vs--li-break-inside);
+  font-size: var(--vs--li-font-size);
+  line-height: var(--vs--li-line-height);
+  margin-block: var(--vs--li-margin-block);
+  padding-block: var(--vs--li-padding-block);
+  padding-inline: var(--vs--li-padding-inline);
+}
+
+li::marker {
+  color: var(--vs--lists-marker-text-color);
+  font-family: var(--vs--lists-marker-font-family);
+  font-size: var(--vs--lists-marker-font-size);
+  font-weight: var(--vs--lists-marker-font-weight);
+}
+
+dt,
+dd {
+  display: var(--vs--dt-dd-display, block);
+}
+
+dt {
+  text-align: var(--vs--dt-text-align, var(--vs--lists-text-align));
+  text-indent: var(--vs--dt-text-indent, var(--vs--lists-text-indent));
+}
+
+dd {
+  & {
+    margin-inline-start: var(--vs--dd-margin-inline-start);
+  }
+  & {
+    text-align: var(--vs--dd-text-align, var(--vs--lists-text-align));
+    text-indent: var(--vs--dd-text-indent, var(--vs--lists-text-indent));
+  }
+}
+
+pre {
+  & {
+    background-color: var(--vs--pre-background-color);
+    border-block-end-color: var(
+      --vs--pre-border-color-block-end,
+      var(--vs--pre-border-color)
+    );
+    border-block-end-style: var(
+      --vs--pre-border-style-block-end,
+      var(--vs--pre-border-style, solid)
+    );
+    border-block-end-width: var(
+      --vs--pre-border-width-block-end,
+      var(--vs--pre-border-width, 0)
+    );
+    border-block-start-color: var(
+      --vs--pre-border-color-block-start,
+      var(--vs--pre-border-color)
+    );
+    border-block-start-style: var(
+      --vs--pre-border-style-block-start,
+      var(--vs--pre-border-style, solid)
+    );
+    border-block-start-width: var(
+      --vs--pre-border-width-block-start,
+      var(--vs--pre-border-width, 0)
+    );
+    border-inline-end-color: var(
+      --vs--pre-border-color-inline-end,
+      var(--vs--pre-border-color)
+    );
+    border-inline-end-style: var(
+      --vs--pre-border-style-inline-end,
+      var(--vs--pre-border-style, solid)
+    );
+    border-inline-end-width: var(
+      --vs--pre-border-width-inline-end,
+      var(--vs--pre-border-width, 0)
+    );
+    border-inline-start-color: var(
+      --vs--pre-border-color-inline-start,
+      var(--vs--pre-border-color)
+    );
+    border-inline-start-style: var(
+      --vs--pre-border-style-inline-start,
+      var(--vs--pre-border-style, solid)
+    );
+    border-inline-start-width: var(
+      --vs--pre-border-width-inline-start,
+      var(--vs--pre-border-width, 0)
+    );
+    border-radius: var(--vs--pre-border-radius);
+    break-inside: var(--vs--pre-break-inside);
+    color: var(--vs--pre-text-color);
+    inline-size: var(--vs--pre-size-inline);
+    margin-block: var(--vs--pre-margin-block);
+    margin-inline: var(--vs--pre-margin-inline);
+    overflow-x: var(--vs--pre-overflow-x);
+    padding-block: var(--vs--pre-padding-block);
+    padding-inline: var(--vs--pre-padding-inline);
+    text-align: var(--vs--pre-text-align);
+    white-space: var(--vs--pre-white-space);
+    writing-mode: var(--vs--pre-writing-mode);
+  }
+  & {
+    font-family: var(--vs--pre-font-family, var(--vs--monospace-font-family));
+    font-size: var(--vs--pre-font-size, var(--vs--monospace-font-size));
+    line-height: var(--vs--pre-line-height, var(--vs--monospace-line-height));
+    word-break: var(--vs--pre-word-break, var(--vs--monospace-word-break));
+  }
+}
+
+:where(table, tr, th, td) {
+  border-color: var(--vs--table-border-color);
+}
+
+table {
+  background-color: var(--vs--table-background-color);
+  border-block-end-color: var(
+    --vs--table-border-color-block-end,
+    var(--vs--table-border-color-outer, var(--vs--table-border-color))
+  );
+  border-block-end-style: var(
+    --vs--table-border-style-block-end,
+    var(--vs--table-border-style-outer, var(--vs--table-border-style, solid))
+  );
+  border-block-end-width: var(
+    --vs--table-border-width-block-end,
+    var(--vs--table-border-width-outer, var(--vs--table-border-width, 0))
+  );
+  border-block-start-color: var(
+    --vs--table-border-color-block-start,
+    var(--vs--table-border-color-outer, var(--vs--table-border-color))
+  );
+  border-block-start-style: var(
+    --vs--table-border-style-block-start,
+    var(--vs--table-border-style-outer, var(--vs--table-border-style, solid))
+  );
+  border-block-start-width: var(
+    --vs--table-border-width-block-start,
+    var(--vs--table-border-width-outer, var(--vs--table-border-width, 0))
+  );
+  border-inline-end-color: var(
+    --vs--table-border-color-inline-end,
+    var(--vs--table-border-color-outer, var(--vs--table-border-color))
+  );
+  border-inline-end-style: var(
+    --vs--table-border-style-inline-end,
+    var(--vs--table-border-style-outer, var(--vs--table-border-style, solid))
+  );
+  border-inline-end-width: var(
+    --vs--table-border-width-inline-end,
+    var(--vs--table-border-width-outer, var(--vs--table-border-width, 0))
+  );
+  border-inline-start-color: var(
+    --vs--table-border-color-inline-start,
+    var(--vs--table-border-color-outer, var(--vs--table-border-color))
+  );
+  border-inline-start-style: var(
+    --vs--table-border-style-inline-start,
+    var(--vs--table-border-style-outer, var(--vs--table-border-style, solid))
+  );
+  border-inline-start-width: var(
+    --vs--table-border-width-inline-start,
+    var(--vs--table-border-width-outer, var(--vs--table-border-width, 0))
+  );
+  border-collapse: var(--vs--table-border-collapse);
+  break-inside: var(--vs--table-break-inside);
+  color: var(--vs--table-text-color);
+  font-family: var(--vs--table-font-family);
+  font-size: var(--vs--table-font-size);
+  font-variant-numeric: var(--vs--table-font-variant-numeric);
+  inline-size: var(--vs--table-size-inline);
+  letter-spacing: var(--vs--table-letter-spacing);
+  line-height: var(--vs--table-line-height);
+  margin-block: var(--vs--table-margin-block);
+  margin-inline: var(--vs--table-margin-inline);
+  max-block-size: var(--vs--table-max-size-block);
+  max-inline-size: var(--vs--table-max-size-inline);
+  table-layout: var(--vs--table-table-layout);
+  writing-mode: var(--vs--table-writing-mode);
+}
+
+*:has(> table) {
+  overflow-x: var(--vs--table-container-overflow-x);
+}
+
+/**
+ *  Row and column rules are matched with `:where()` so that a plain
+ *  `th, td { border-width }` written by a theme still wins the cascade.
+ */
+:where(tr:not(:last-child)) {
+  border-block-end-color: var(
+    --vs--table-border-color-row,
+    var(--vs--table-border-color-cell, var(--vs--table-border-color))
+  );
+  border-block-end-style: var(
+    --vs--table-border-style-row,
+    var(--vs--table-border-style-cell, var(--vs--table-border-style, solid))
+  );
+  border-block-end-width: var(
+    --vs--table-border-width-row,
+    var(--vs--table-border-width-cell, var(--vs--table-border-width, 0))
+  );
+}
+
+:where(thead > tr:last-child) {
+  border-block-end-color: var(
+    --vs--table-border-color-thead-inner,
+    var(--vs--table-border-color-cell, var(--vs--table-border-color))
+  );
+  border-block-end-style: var(
+    --vs--table-border-style-thead-inner,
+    var(--vs--table-border-style-cell, var(--vs--table-border-style, solid))
+  );
+  border-block-end-width: var(
+    --vs--table-border-width-thead-inner,
+    var(--vs--table-border-width-cell, var(--vs--table-border-width, 0))
+  );
+}
+
+:where(tfoot > tr:first-child) {
+  border-block-start-color: var(
+    --vs--table-border-color-tfoot-inner,
+    var(--vs--table-border-color-cell, var(--vs--table-border-color))
+  );
+  border-block-start-style: var(
+    --vs--table-border-style-tfoot-inner,
+    var(--vs--table-border-style-cell, var(--vs--table-border-style, solid))
+  );
+  border-block-start-width: var(
+    --vs--table-border-width-tfoot-inner,
+    var(--vs--table-border-width-cell, var(--vs--table-border-width, 0))
+  );
+}
+
+:where(th:not(:last-child), td:not(:last-child)) {
+  border-inline-end-color: var(
+    --vs--table-border-color-column,
+    var(--vs--table-border-color-cell, var(--vs--table-border-color))
+  );
+  border-inline-end-style: var(
+    --vs--table-border-style-column,
+    var(--vs--table-border-style-cell, var(--vs--table-border-style, solid))
+  );
+  border-inline-end-width: var(
+    --vs--table-border-width-column,
+    var(--vs--table-border-width-cell, var(--vs--table-border-width, 0))
+  );
+}
+
+:where(tr) {
+  break-inside: var(--vs--table-row-break-inside);
+}
+
+:where(tbody > tr:nth-child(odd)) {
+  background-color: var(--vs--table-row-odd-background-color);
+}
+
+:where(tbody > tr:nth-child(even)) {
+  background-color: var(--vs--table-row-even-background-color);
+}
+
+th {
+  & {
+    font-family: var(--vs--th-font-family, var(--vs--bold-font-family));
+    font-feature-settings: var(
+      --vs--th-font-feature-settings,
+      var(--vs--bold-font-feature-settings)
+    );
+    font-kerning: var(--vs--th-font-kerning, var(--vs--bold-font-kerning));
+    font-size: var(--vs--th-font-size, var(--vs--bold-font-size));
+    font-stretch: var(--vs--th-font-stretch, var(--vs--bold-font-stretch));
+    font-variant: var(--vs--th-font-variant, var(--vs--bold-font-variant));
+    font-variation-settings: var(
+      --vs--th-font-variation-settings,
+      var(--vs--bold-font-variation-settings)
+    );
+    font-weight: var(--vs--th-font-weight, var(--vs--bold-font-weight));
+  }
+  & {
+    background-color: var(
+      --vs--th-background-color,
+      var(--vs--table-cell-background-color)
+    );
+    color: var(--vs--th-text-color, var(--vs--table-cell-text-color));
+    letter-spacing: var(
+      --vs--th-letter-spacing,
+      var(--vs--table-cell-letter-spacing)
+    );
+    line-height: var(--vs--th-line-height, var(--vs--table-cell-line-height));
+    min-block-size: var(
+      --vs--th-min-size-block,
+      var(--vs--table-cell-min-size-block)
+    );
+    padding-block: var(
+      --vs--th-padding-block,
+      var(--vs--table-cell-padding-block)
+    );
+    padding-inline: var(
+      --vs--th-padding-inline,
+      var(--vs--table-cell-padding-inline)
+    );
+    text-transform: var(
+      --vs--th-text-transform,
+      var(--vs--table-cell-text-transform)
+    );
+    vertical-align: var(
+      --vs--th-vertical-align,
+      var(--vs--table-cell-vertical-align)
+    );
+    white-space: var(--vs--th-white-space, var(--vs--table-cell-white-space));
+  }
+  & {
+    text-align: var(--vs--th-text-align, var(--vs--table-text-align, center));
+  }
+}
+
+td {
+  & {
+    background-color: var(
+      --vs--td-background-color,
+      var(--vs--table-cell-background-color)
+    );
+    color: var(--vs--td-text-color, var(--vs--table-cell-text-color));
+    font-size: var(--vs--td-font-size, var(--vs--table-cell-font-size));
+    letter-spacing: var(
+      --vs--td-letter-spacing,
+      var(--vs--table-cell-letter-spacing)
+    );
+    line-height: var(--vs--td-line-height, var(--vs--table-cell-line-height));
+    min-block-size: var(
+      --vs--td-min-size-block,
+      var(--vs--table-cell-min-size-block)
+    );
+    padding-block: var(
+      --vs--td-padding-block,
+      var(--vs--table-cell-padding-block)
+    );
+    padding-inline: var(
+      --vs--td-padding-inline,
+      var(--vs--table-cell-padding-inline)
+    );
+    text-transform: var(
+      --vs--td-text-transform,
+      var(--vs--table-cell-text-transform)
+    );
+    vertical-align: var(
+      --vs--td-vertical-align,
+      var(--vs--table-cell-vertical-align)
+    );
+    white-space: var(--vs--td-white-space, var(--vs--table-cell-white-space));
+  }
+  & {
+    text-align: var(--vs--td-text-align, var(--vs--table-text-align));
+  }
+}
+
+:is(tr, th, td, tbody, thead, tfoot, col, colgroup)[align='left'] {
+  text-align: left;
+}
+
+:is(tr, th, td, tbody, thead, tfoot, col, colgroup)[align='right'] {
+  text-align: right;
+}
+
+:is(tr, th, td, tbody, thead, tfoot, col, colgroup)[align='center'] {
+  text-align: center;
+}
+
+:is(tr, th, td, tbody, thead, tfoot, col, colgroup)[align='justify'] {
+  text-align: justify;
+  text-align-last: justify;
+}
