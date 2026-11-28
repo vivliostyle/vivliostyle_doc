@@ -197,3 +197,8 @@ figure > picture > img {
 @page :left {
   --vs-page--mbox-top-outside-content: counter(page) '　' env(doc-title);
 }
+
+/* Page size from `size: '148mm,210mm'` in vivliostyle.config.js, added by vivliostyle_doc/samples/themes/build.mjs for the webpub */
+:root {
+  --vs-page--size: 148mm 210mm;
+}

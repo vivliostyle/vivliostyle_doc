@@ -169,3 +169,8 @@ section:has(> .cover:first-child) .author ul {
   margin-inline: var(--vs-theme-academic--frame-margin-inline);
   padding: var(--vs-theme-academic--frame-padding);
 }
+
+/* Page size from `size: 'A4'` in vivliostyle.config.js, added by vivliostyle_doc/samples/themes/build.mjs for the webpub */
+:root {
+  --vs-page--size: A4;
+}

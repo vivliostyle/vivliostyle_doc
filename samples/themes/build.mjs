@@ -100,6 +100,43 @@ const pruneThemeBooks = (dir) => {
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 };
 
+// `size` in vivliostyle.config.js applies only to PDF output, so a webpub of
+// a theme that sets its page size there is shown in Vivliostyle Viewer at the
+// viewer's default size. If the theme's own CSS does not set
+// `--vs-page--size` (used by @vivliostyle/theme-base/page), add it to the
+// theme's stylesheet(s) in the webpub, converting `148mm,210mm` to
+// `148mm 210mm`.
+const applyPageSize = (task, dir) => {
+  if (!task.size) return;
+  const size = String(task.size).split(',').map((s) => s.trim()).join(' ');
+  const styles = [task.theme ?? []]
+    .flat()
+    .map((t) => (typeof t === 'string' ? t : t?.specifier))
+    .filter((t) => typeof t === 'string' && t.endsWith('.css'))
+    .map((t) => path.join(dir, t))
+    .filter((p) => fs.existsSync(p));
+  if (styles.length === 0) {
+    console.warn(`  size '${task.size}' is not applied: no theme stylesheet found`);
+    return;
+  }
+  // The theme's local stylesheets (top-level .css files in the webpub, e.g.
+  // gutenberg's alice.css and the theme.css it imports)
+  const localCss = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => fs.readFileSync(path.join(dir, f), 'utf8'));
+  if (localCss.some((css) => /--vs-page--size\s*:/.test(css))) return;
+  for (const style of styles) {
+    fs.appendFileSync(
+      style,
+      `\n/* Page size from \`size: '${task.size}'\` in vivliostyle.config.js,` +
+        ` added by vivliostyle_doc/samples/themes/build.mjs for the webpub */\n` +
+        `:root {\n  --vs-page--size: ${size};\n}\n`,
+    );
+    console.log(`  added --vs-page--size: ${size} to ${path.relative(dir, style)}`);
+  }
+};
+
 const themes = fs
   .readdirSync(packagesDir)
   // theme-base is a foundation for theme authors, not listed in the gallery
@@ -139,5 +176,6 @@ for (const name of themes) {
     });
     renameNodeModules(dest);
     pruneThemeBooks(dest);
+    applyPageSize(task, dest);
   }
 }
